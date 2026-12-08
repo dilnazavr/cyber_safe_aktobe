@@ -1,0 +1,21 @@
+{% extends "admin.html" %}
+{% from "admin/_pager.html" import pager %}
+{% block title %}Школьники{% endblock %}
+{% block content %}
+<h1>🧒 Школьники</h1>
+<form class="filter-bar" method="get">
+  <input name="q" value="{{ search }}" placeholder="Имя или фамилия" maxlength="60">
+  <select name="district"><option value="">Все районы</option>{% for d in districts %}<option value="{{ d.id }}" {{ 'selected' if district_id == d.id }}>{{ d.name_ru }}</option>{% endfor %}</select>
+  <button class="btn btn-primary btn-sm" type="submit">Найти</button>
+</form>
+<div class="table-wrap panel"><table>
+  <thead><tr><th>ID</th><th>Фамилия, имя</th><th>Район</th><th>Школа</th><th>Класс</th><th>Язык</th><th>Модулей сдано</th><th>Сертификат</th><th>Регистрация</th></tr></thead>
+  <tbody>
+  {% for s, school, d in page.items %}
+    <tr><td>{{ s.id }}</td><td>{{ s.last_name }} {{ s.first_name }}</td><td>{{ d.name_ru }}</td><td>{{ school.name_ru }}</td><td>{{ s.grade }}</td><td>{{ s.language }}</td>
+        <td>{{ passed.get(s.id, 0) }} / {{ total_modules }}</td><td>{{ s.certificate.code if s.certificate else '—' }}</td><td>{{ s.created_at.strftime('%d.%m.%Y') }}</td></tr>
+  {% else %}<tr><td colspan="9">Нет данных.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{{ pager(page, 'admin_registrations', q=search, district=district_id or '') }}
+{% endblock %}

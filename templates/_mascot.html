@@ -1,0 +1,39 @@
+{# Сакшы — mascot of CYBER SAFE AKTOBE. States: idle, greeting, talking, thinking, warning, success (CSS-driven). #}
+<div class="mascot {{ mascot_class|default('') }}" id="{{ mascot_id|default('mascot') }}" data-state="{{ mascot_state|default('idle') }}" aria-hidden="true">
+  <svg class="mascot-svg" viewBox="0 0 140 160" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mShell" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#5eead4"/>
+        <stop offset="1" stop-color="#3b82f6"/>
+      </linearGradient>
+      <linearGradient id="mBelly" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e0f2fe"/>
+        <stop offset="1" stop-color="#bae6fd"/>
+      </linearGradient>
+    </defs>
+    <ellipse class="m-shadow" cx="70" cy="152" rx="34" ry="5"/>
+    <g class="m-float">
+      <g class="m-arm m-arm-left"><path d="M26 92 C12 96 8 108 14 116" stroke="url(#mShell)" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="14" cy="117" r="6.5" class="m-hand"/></g>
+      <g class="m-arm m-arm-right"><path d="M114 92 C128 96 132 108 126 116" stroke="url(#mShell)" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="126" cy="117" r="6.5" class="m-hand"/></g>
+      <line x1="70" y1="20" x2="70" y2="8" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+      <circle class="m-antenna" cx="70" cy="7" r="6"/>
+      <path class="m-shell" d="M70 18 C104 18 118 34 118 64 C118 104 96 128 70 140 C44 128 22 104 22 64 C22 34 36 18 70 18Z" fill="url(#mShell)"/>
+      <path d="M70 104 C84 104 94 110 98 116 C90 126 80 132 70 136 C60 132 50 126 42 116 C46 110 56 104 70 104Z" fill="url(#mBelly)" opacity=".9"/>
+      <path class="m-ornament" d="M58 118 C58 112 64 112 64 117 M82 118 C82 112 76 112 76 117 M64 117 C66 122 74 122 76 117" stroke="#3b82f6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <rect class="m-visor" x="34" y="44" width="72" height="40" rx="20"/>
+      <g class="m-eyes">
+        <ellipse class="m-eye" cx="55" cy="63" rx="7" ry="8.5"/>
+        <ellipse class="m-eye" cx="85" cy="63" rx="7" ry="8.5"/>
+        <circle class="m-glint" cx="57.5" cy="59.5" r="2.2"/>
+        <circle class="m-glint" cx="87.5" cy="59.5" r="2.2"/>
+      </g>
+      <path class="m-mouth" d="M60 92 Q70 100 80 92" stroke="#0b1026" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse class="m-mouth-open" cx="70" cy="95" rx="7" ry="5"/>
+      <circle class="m-cheek" cx="44" cy="88" r="5"/>
+      <circle class="m-cheek" cx="96" cy="88" r="5"/>
+    </g>
+    <g class="m-think-dots"><circle cx="118" cy="22" r="4"/><circle cx="128" cy="12" r="3"/><circle cx="135" cy="4" r="2"/></g>
+    <g class="m-alert"><circle cx="122" cy="26" r="11"/><text x="122" y="31" text-anchor="middle">!</text></g>
+    <g class="m-stars"><path d="M16 26 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z"/><path d="M118 34 l2 5 5 .5 -4 3.5 1 5 -4 -2.5 -4 2.5 1 -5 -4 -3.5 5 -.5z"/></g>
+  </svg>
+</div>

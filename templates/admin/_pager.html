@@ -1,0 +1,9 @@
+{% macro pager(page, endpoint) %}
+{% if page.pages > 1 %}
+<nav class="pager">
+  {% if page.has_prev %}<a class="btn btn-ghost btn-sm" href="{{ url_for(endpoint, page=page.prev_num, **kwargs) }}">‹ Назад</a>{% endif %}
+  <span>Стр. {{ page.page }} из {{ page.pages }} · всего {{ page.total }}</span>
+  {% if page.has_next %}<a class="btn btn-ghost btn-sm" href="{{ url_for(endpoint, page=page.next_num, **kwargs) }}">Вперёд ›</a>{% endif %}
+</nav>
+{% endif %}
+{% endmacro %}

@@ -1,0 +1,16 @@
+{% extends "admin.html" %}
+{% block title %}Контент{% endblock %}
+{% block content %}
+<h1>🎬 Контент</h1>
+<p class="muted">Сцены и вопросы хранятся в <code>game_content.json</code>. После правки файла перезапустите сервер: при запуске файл проверяется, ошибки выводятся в лог. Ниже видно, насколько сложны вопросы для школьников, — это подсказка, что стоит переписать.</p>
+{% for m in modules %}
+  <section class="panel content-card">
+    <h2>{{ m.module.icon }} {{ m.module.number }}. {{ m.module.title.ru }}</h2>
+    <p>Сцен: <b>{{ m.scenes }}</b> · интерактивных: <b>{{ m.interactive }}</b> · аудиофайлов: <b>{{ m.audio_ok }} / {{ m.audio_total }}</b>{% if m.audio_ok < m.audio_total %} ⚠ запустите tools/import_aldanba.py{% endif %}</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Тип</th><th>Вопрос</th><th>Баллы</th><th>Ответов</th><th>Полностью верно, %</th></tr></thead>
+      <tbody>{% for row in m.questions %}<tr><td>{{ row.q.id }}</td><td>{{ row.q.type }}</td><td class="wrap">{{ row.q.prompt.ru }}</td><td>{{ row.q.points }}</td><td>{{ row.answers }}</td><td>{{ row.pct_correct if row.pct_correct is not none else '—' }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+{% endfor %}
+{% endblock %}

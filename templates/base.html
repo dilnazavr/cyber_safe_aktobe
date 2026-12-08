@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{ 'kk' if lang == 'kk' else 'ru' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1026">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}{{ t('app_title') }}{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('dashboard') if student else url_for('index') }}">
+      <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="36" height="36">
+      <span class="brand-text">CYBER SAFE <b>AKTOBE</b></span>
+    </a>
+    <nav class="topnav">
+      {% block topnav %}{% endblock %}
+      <div class="lang-switch" role="group" aria-label="{{ t('language') }}">
+        {% for code in languages %}
+          <a href="{{ url_for('set_lang', code=code, next=request.path) }}" data-lang-switch="{{ code }}"
+             class="{{ 'is-active' if lang == code }}">{{ 'ҚАЗ' if code == 'kk' else 'РУС' }}</a>
+        {% endfor %}
+      </div>
+      {% if student %}
+        <a class="nav-link nav-logout" href="{{ url_for('logout') }}" title="{{ t('logout') }}">⎋<span class="hide-sm"> {{ t('logout') }}</span></a>
+      {% endif %}
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flashes">
+        {% for cat, msg in messages %}<div class="flash flash-{{ cat }}">{{ msg }}</div>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main class="{% block main_class %}container{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+  <footer class="footer">
+    <span>© CYBER SAFE AKTOBE · <a href="{{ url_for('verify_certificate') }}">{{ t('verify') }}</a></span>
+    <span>{{ t('privacy_note') }}</span>
+  </footer>
+  {% endblock %}
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

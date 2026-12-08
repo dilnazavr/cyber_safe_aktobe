@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">🛡️ {{ t('app_title') }}</span>
+    <h1>{{ t('tagline') }}</h1>
+    <p class="lead">{{ t('hero_text') }}</p>
+    <ol class="steps">
+      <li><span>1</span>{{ t('step_learn') }}</li>
+      <li><span>2</span>{{ t('step_quiz') }}</li>
+      <li><span>3</span>{{ t('step_cert') }}</li>
+    </ol>
+  </div>
+  <div class="hero-art">
+    {% with mascot_state='greeting', mascot_class='mascot-hero' %}{% include "_mascot.html" %}{% endwith %}
+    <div class="hero-bubble">{{ 'Сәлем! Мен — Сақшы.' if lang == 'kk' else 'Привет! Я — Сакшы.' }}</div>
+  </div>
+</section>
+
+<section class="auth-grid" id="start">
+  <form class="panel form-card" method="post" action="{{ url_for('register') }}#start" id="regForm" novalidate>
+    <h2>📝 {{ t('registration') }}</h2>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if errors %}
+      <ul class="form-errors" role="alert">{% for e in errors %}<li>{{ t(e) }}</li>{% endfor %}</ul>
+    {% endif %}
+    <div class="form-row">
+      <label>{{ t('first_name') }}<input name="first_name" required maxlength="50" autocomplete="given-name" value="{{ form.get('first_name', '') }}"></label>
+      <label>{{ t('last_name') }}<input name="last_name" required maxlength="50" autocomplete="family-name" value="{{ form.get('last_name', '') }}"></label>
+    </div>
+    <div class="form-row">
+      <label>{{ t('region') }}
+        <select name="region_id" id="region_id" required>
+          <option value="">{{ t('choose') }}</option>
+          {% for r in regions %}<option value="{{ r.id }}" {{ 'selected' if form.get('region_id') == r.id|string }}>{{ N(r) }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>{{ t('district') }}
+        <select name="district_id" id="district_id" required>
+          <option value="">{{ t('choose') }}</option>
+          {% for d in districts %}<option value="{{ d.id }}" data-parent="{{ d.region_id }}" {{ 'selected' if form.get('district_id') == d.id|string }}>{{ N(d) }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="form-row">
+      <label class="grow">{{ t('school') }}
+        <select name="school_id" id="school_id" required>
+          <option value="">{{ t('choose') }}</option>
+          {% for s in schools %}<option value="{{ s.id }}" data-parent="{{ s.district_id }}" {{ 'selected' if form.get('school_id') == s.id|string }}>{{ N(s) }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="narrow">{{ t('grade') }}
+        <select name="grade" required>
+          {% for g in grades %}<option value="{{ g }}" {{ 'selected' if form.get('grade', '7') == g|string }}>{{ g }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    {% if schools|selectattr('is_demo')|list %}<p class="muted small">ℹ️ {{ t('demo_note') }}</p>{% endif %}
+    <label class="check"><input type="checkbox" name="consent" required {{ 'checked' if form.get('consent') == 'on' }}> <span>{{ t('consent') }}</span></label>
+    <button class="btn btn-primary btn-lg" type="submit">🚀 {{ t('register') }}</button>
+  </form>
+
+  <form class="panel form-card resume-card" method="post" action="{{ url_for('resume') }}">
+    <h2>🔑 {{ t('resume_title') }}</h2>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>{{ t('resume_code') }}<input name="code" required maxlength="12" class="code-input" autocomplete="off" placeholder="ABC123"></label>
+    <p class="muted small">{{ t('resume_hint') }}</p>
+    <button class="btn btn-ghost" type="submit">{{ t('resume') }} →</button>
+  </form>
+</section>
+
+<section class="module-preview">
+  {% for m in modules %}
+    {% set ch = characters[m.cover_character] %}
+    <article class="preview-card" style="--mc: {{ m.color }}">
+      <div class="preview-art"><img src="{{ url_for('static', filename=ch.image) }}" alt="{{ L(ch.name) }}" loading="lazy"><span class="preview-icon">{{ m.icon }}</span></div>
+      <div class="preview-body">
+        <span class="chip-label">{{ t('module') }} {{ m.number }}</span>
+        <h3>{{ L(m.title) }}</h3>
+        <p>{{ L(m.subtitle) }}</p>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/registration.js') }}"></script>{% endblock %}

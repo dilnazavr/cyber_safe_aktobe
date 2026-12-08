@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{{ L(module.title) }} · {{ t('app_title') }}{% endblock %}
+{% block body_class %}page-lesson{% endblock %}
+{% block main_class %}lesson-main{% endblock %}
+{% block footer %}{% endblock %}
+{% block topnav %}
+  <a class="nav-link" href="{{ url_for('dashboard') }}">← <span class="hide-sm" data-ui="to_dashboard">{{ t('to_dashboard') }}</span></a>
+{% endblock %}
+{% block content %}
+<div class="lesson" id="lesson" style="--mc: {{ module.color }}"
+     data-api-base="{{ url_for('api_lesson', module_id=module.id)|replace('/lesson', '') }}" data-lang="{{ lang }}">
+
+  <div class="lesson-head">
+    <div class="lesson-title">
+      <span class="module-badge">{{ module.icon }} <span data-ui="module">{{ t('module') }}</span> {{ module.number }}</span>
+      <h1 data-l='{{ module.title|tojson|forceescape }}'>{{ L(module.title) }}</h1>
+    </div>
+    <div class="lesson-meta"><span class="phase-tag">① <span data-ui="learning">{{ t('learning') }}</span></span><span id="sceneCounter" class="counter">1 / {{ module.scenes|length }}</span></div>
+    <div class="progress" id="progress" aria-label="{{ t('progress') }}"></div>
+  </div>
+
+  <div class="lesson-grid">
+    <div class="stage-wrap" id="stageWrap">
+      <div class="stage" id="stage"></div>
+    </div>
+
+    <aside class="dialog-panel">
+      <div class="dialog-box">
+        <div class="speaker" id="speaker"></div>
+        <div class="subs" id="subs" aria-live="polite"></div>
+        <div class="audio-note" id="audioNote" hidden></div>
+      </div>
+      <div class="interaction" id="interaction" hidden></div>
+      <div class="explain" id="explain" hidden aria-live="polite"></div>
+      <div class="mascot-row">
+        {% with mascot_state='idle', mascot_class='mascot-dock' %}{% include "_mascot.html" %}{% endwith %}
+        <div class="mascot-tip" id="mascotTip" hidden></div>
+      </div>
+      <div class="lesson-error" id="lessonError" hidden>{{ t('error') }}</div>
+    </aside>
+  </div>
+
+  <div class="player" role="toolbar">
+    <button type="button" class="ctrl ctrl-nav" id="btnPrev" disabled><span aria-hidden="true">‹</span> <span class="label hide-sm" data-ui="back">{{ t('back') }}</span></button>
+    <div class="player-audio">
+      <button type="button" class="ctrl round" id="btnPlay" data-ui-title="pause" title="{{ t('pause') }}"><span class="i-play">▶</span><span class="i-pause">❚❚</span></button>
+      <button type="button" class="ctrl round" id="btnReplay" data-ui-title="replay" title="{{ t('replay') }}">↺</button>
+      <button type="button" class="ctrl round" id="btnMute" data-ui-title="mute" title="{{ t('mute') }}"><span class="i-vol">🔊</span><span class="i-muted">🔇</span></button>
+      <input type="range" id="volume" min="0" max="100" step="5" aria-label="{{ t('volume') }}" class="volume">
+      <label class="toggle"><input type="checkbox" id="subsToggle"> <span data-ui="subtitles">{{ t('subtitles') }}</span></label>
+      <label class="toggle"><input type="checkbox" id="autoplay"> <span data-ui="autoplay">{{ t('autoplay') }}</span></label>
+    </div>
+    <button type="button" class="ctrl ctrl-nav ctrl-next" id="btnNext"><span class="label">{{ t('next') }}</span> <span aria-hidden="true">›</span></button>
+  </div>
+
+  <div class="overlay" id="startOverlay">
+    <div class="overlay-card">
+      {% with mascot_state='greeting', mascot_class='mascot-hero', mascot_id='mascotIntro' %}{% include "_mascot.html" %}{% endwith %}
+      <span class="module-badge">{{ module.icon }} <span data-ui="module">{{ t('module') }}</span> {{ module.number }}</span>
+      <h2 data-l='{{ module.title|tojson|forceescape }}'>{{ L(module.title) }}</h2>
+      <p data-l='{{ module.story_intro|tojson|forceescape }}'>{{ L(module.story_intro) }}</p>
+      <div class="cast">
+        {% for cid in module.characters %}
+          <figure><img src="{{ url_for('static', filename=characters[cid].image) }}" alt=""><figcaption data-l='{{ characters[cid].name|tojson|forceescape }}'>{{ L(characters[cid].name) }}</figcaption></figure>
+        {% endfor %}
+      </div>
+      <p class="resume-note" data-resume-note hidden><span data-ui="resume_note">{{ t('resume_note') }}</span> <b></b></p>
+      <button type="button" class="btn btn-primary btn-lg" id="btnStart" disabled>🎧 <span data-ui="tap_to_start">{{ t('tap_to_start') }}</span></button>
+    </div>
+  </div>
+
+  <div class="overlay" id="doneOverlay" hidden>
+    <div class="overlay-card done-card">
+      <div class="big-emoji">🎉</div>
+      <h2 data-ui="lesson_done">{{ t('lesson_done') }}</h2>
+      <p data-ui="lesson_done_text">{{ t('lesson_done_text') }}</p>
+      <button type="button" class="btn btn-primary btn-lg" id="btnQuiz">📝 <span data-ui="go_quiz">{{ t('go_quiz') }}</span></button>
+      <a class="btn btn-ghost" href="{{ url_for('dashboard') }}" data-ui="to_dashboard">{{ t('to_dashboard') }}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scenes.js') }}"></script>
+<script src="{{ url_for('static', filename='js/lesson.js') }}"></script>
+{% endblock %}

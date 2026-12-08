@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ t('certificate') }} · {{ t('app_title') }}{% endblock %}
+{% block body_class %}page-certificate{% endblock %}
+{% block content %}
+{% if cert %}
+  <div class="cert-actions no-print">
+    <a class="btn btn-primary" href="{{ url_for('certificate_download') }}">⬇ {{ t('download_pdf') }}</a>
+    <button class="btn btn-ghost" type="button" data-print>🖨 {{ t('print') }}</button>
+    <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">{{ t('to_dashboard') }}</a>
+  </div>
+  <article class="certificate">
+    <div class="cert-border">
+      <img class="cert-logo" src="{{ url_for('static', filename='images/logo.svg') }}" alt="">
+      <div class="cert-kicker">CYBER SAFE AKTOBE</div>
+      <h1>{{ t('certificate') }}</h1>
+      <div class="cert-name">{{ student.full_name }}</div>
+      <div class="cert-school">{{ N(student.school) }} · {{ student.grade }} {{ t('grade')|lower }}</div>
+      <p class="cert-text">{{ t('certificate_text') }}</p>
+      <ul class="cert-modules">
+        {% for st in statuses %}<li>{{ st.module.icon }} {{ L(st.module.title) }} — {{ st.best_percent }}%</li>{% endfor %}
+      </ul>
+      <div class="cert-foot">
+        <div><small>{{ t('total_score') }}</small><b>{{ '%g'|format(cert.total_score) }} / {{ '%g'|format(cert.max_score) }}</b></div>
+        <div><small>{{ t('issued') }}</small><b>{{ cert.issued_at.strftime('%d.%m.%Y') }}</b></div>
+        <div><small>№</small><b>{{ cert.code }}</b></div>
+      </div>
+      <p class="cert-verify">{{ t('verify') }}: {{ url_for('verify_certificate', number=cert.code, _external=True) }}</p>
+    </div>
+  </article>
+{% else %}
+  <section class="panel center">
+    {% with mascot_state='thinking', mascot_class='mascot-small' %}{% include "_mascot.html" %}{% endwith %}
+    <h1>🏆 {{ t('certificate') }}</h1>
+    <p>{{ t('certificate_hint') }}</p>
+    <ul class="cert-checklist">
+      {% for st in statuses %}<li class="{{ 'is-done' if st.state == 'completed' }}">{{ '✅' if st.state == 'completed' else '⬜' }} {{ t('module') }} {{ st.module.number }}: {{ L(st.module.title) }}</li>{% endfor %}
+    </ul>
+    <a class="btn btn-primary" href="{{ url_for('dashboard') }}">{{ t('to_dashboard') }}</a>
+  </section>
+{% endif %}
+{% endblock %}

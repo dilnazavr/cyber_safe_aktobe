@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block body_class %}page-dashboard{% endblock %}
+{% block content %}
+<section class="dash-head">
+  <div>
+    <h1>{{ t('hello') }}, {{ student.first_name }}! 👋</h1>
+    <p class="muted">{{ N(student.school) }} ·{{ student.grade }} {{ t('grade')|lower }}</p>
+  </div>
+  <div class="code-badge {{ 'is-new' if show_code }}">
+    <small>{{ t('your_code') }}</small>
+    <b>{{ student.resume_code }}</b>
+    {% if show_code %}<p class="small">{{ t('resume_hint') }}</p>{% endif %}
+  </div>
+</section>
+
+{% if certificate %}
+  <a class="cert-banner" href="{{ url_for('certificate') }}">🏆 <b>{{ t('certificate_ready') }}</b> <span>{{ t('certificate') }} {{ certificate.code }} →</span></a>
+{% endif %}
+
+{% if resume_target %}
+  {% set rm = resume_target.module %}
+  <section class="resume-hero panel" style="--mc: {{ rm.color }}">
+    {% with mascot_state='talking', mascot_class='mascot-small' %}{% include "_mascot.html" %}{% endwith %}
+    <div class="resume-copy">
+      <span class="chip-label">{{ t('module') }} {{ rm.number }} · {{ L(rm.title) }}</span>
+      <p>{{ L(rm.story_intro) }}</p>
+    </div>
+    {% if resume_target.state == 'quiz_ready' %}
+      <a class="btn btn-primary btn-lg" href="{{ url_for('quiz', module_id=rm.id) }}">📝 {{ t('take_quiz') }}</a>
+    {% else %}
+      <a class="btn btn-primary btn-lg" href="{{ url_for('learn', module_id=rm.id) }}">▶ {{ t('continue_lesson') if resume_target.state == 'in_progress' else t('start_lesson') }}</a>
+    {% endif %}
+  </section>
+{% endif %}
+
+<h2 class="section-title">{{ t('dashboard') }}</h2>
+<section class="module-grid">
+  {% for st in statuses %}
+    {% set m = st.module %}
+    {% set ch = characters[m.cover_character] %}
+    <article class="module-card state-{{ st.state }}" style="--mc: {{ m.color }}">
+      <div class="module-art">
+        <img src="{{ url_for('static', filename=ch.image) }}" alt="" loading="lazy">
+        <span class="module-icon">{{ m.icon }}</span>
+        <span class="state-pill">{{ t(st.state) }}</span>
+      </div>
+      <div class="module-body">
+        <span class="chip-label">{{ t('module') }} {{ m.number }}</span>
+        <h3>{{ L(m.title) }}</h3>
+        <p class="muted">{{ L(m.subtitle) }}</p>
+        <div class="phase-row">
+          <div class="phase {{ 'is-done' if st.progress and st.progress.learning_completed }}">
+            <span>① {{ t('learning') }}</span>
+            <div class="bar"><i style="width: {{ 100 if st.progress and st.progress.learning_completed else st.percent }}%"></i></div>
+            <small>{{ st.viewed }}/{{ st.total }} {{ t('scenes')|lower }}</small>
+          </div>
+          <div class="phase {{ 'is-done' if st.state == 'completed' }} {{ 'is-locked' if not (st.progress and st.progress.learning_completed) }}">
+            <span>② {{ t('quiz') }}</span>
+            <div class="bar"><i style="width: {{ st.best_percent or 0 }}%"></i></div>
+            <small>{% if st.best_percent is not none %}{{ t('best_score') }}: {{ st.best_percent }}% · {{ t('attempts') }}: {{ st.attempts }}{% else %}{{ t('quiz_locked') if not (st.progress and st.progress.learning_completed) else t('quiz_ready') }}{% endif %}</small>
+          </div>
+        </div>
+        <div class="module-actions">
+          {% if st.state == 'locked' %}
+            <span class="muted small">🔒 {{ t('locked_hint') }}</span>
+          {% else %}
+            <a class="btn {{ 'btn-ghost' if st.state in ['completed', 'quiz_ready'] else 'btn-primary' }}" href="{{ url_for('learn', module_id=m.id) }}">
+              {% if st.state == 'not_started' %}▶ {{ t('start_lesson') }}{% elif st.state == 'in_progress' %}▶ {{ t('continue_lesson') }}{% else %}↺ {{ t('rewatch_lesson') }}{% endif %}
+            </a>
+            {% if st.progress and st.progress.learning_completed %}
+              <a class="btn {{ 'btn-primary' if st.state == 'quiz_ready' else 'btn-ghost' }}" href="{{ url_for('quiz', module_id=m.id) }}">📝 {{ t('retake_quiz') if st.attempts else t('take_quiz') }}</a>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+
+<a class="btn btn-ghost cert-link" href="{{ url_for('certificate') }}">🏆 {{ t('certificate') }}</a>
+{% endblock %}

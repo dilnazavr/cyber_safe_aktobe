@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ t('result') }}: {{ L(module.title) }} · {{ t('app_title') }}{% endblock %}
+{% block body_class %}page-result{% endblock %}
+{% block content %}
+<section class="result-hero panel {{ 'is-passed' if attempt.passed else 'is-failed' }}" style="--mc: {{ module.color }}">
+  {% with mascot_state=('success' if attempt.passed else 'warning'), mascot_class='mascot-small' %}{% include "_mascot.html" %}{% endwith %}
+  <div class="result-copy">
+    <span class="module-badge">{{ module.icon }} {{ t('module') }} {{ module.number }} · {{ L(module.title) }}</span>
+    <h1>{{ t('passed') if attempt.passed else t('failed') }}</h1>
+    <p class="muted">{{ t('pass_hint') }}: {{ pass_percent }}%</p>
+  </div>
+  <div class="score-ring" style="--p: {{ attempt.percent }}">
+    <b>{{ attempt.percent }}%</b>
+    <small>{{ t('score') }}: {{ '%g'|format(attempt.score) }} / {{ '%g'|format(attempt.max_score) }}</small>
+  </div>
+</section>
+
+<section class="panel reco">
+  <h2>🧭 {{ t('recommendations') }}</h2>
+  <p>{{ L(overall) }}</p>
+  {% set wrong = rows|selectattr('answer.is_correct', 'equalto', false)|list %}
+  {% if wrong %}
+    <ul>
+      {% for r in wrong %}{% if r.q.recommendation %}<li>{{ L(r.q.recommendation) }}</li>{% endif %}{% endfor %}
+    </ul>
+  {% endif %}
+  <div class="result-actions">
+    {% if certificate %}<a class="btn btn-primary" href="{{ url_for('certificate') }}">🏆 {{ t('certificate') }}</a>{% endif %}
+    {% if next_module %}<a class="btn btn-primary" href="{{ url_for('learn', module_id=next_module.id) }}">▶ {{ t('module') }} {{ next_module.number }}: {{ L(next_module.title) }}</a>{% endif %}
+    {% if not attempt.passed %}<a class="btn btn-primary" href="{{ url_for('learn', module_id=module.id) }}">↺ {{ t('rewatch_lesson') }}</a>{% endif %}
+    <a class="btn btn-ghost" href="{{ url_for('quiz', module_id=module.id) }}">📝 {{ t('retake_quiz') }}</a>
+    <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">{{ t('to_dashboard') }}</a>
+  </div>
+</section>
+
+<section class="answers">
+  {% for r in rows %}
+    <article class="answer-card {{ 'is-right' if r.answer.is_correct else ('is-partial' if r.partial else 'is-wrong') }}">
+      <div class="answer-head">
+        <span class="q-num">{{ t('question') }} {{ loop.index }}</span>
+        <span class="verdict">{{ '✅ ' ~ t('correct') if r.answer.is_correct else ('◐ ' ~ t('partial') if r.partial else '❌ ' ~ t('wrong')) }}</span>
+        <span class="pts">{{ '%g'|format(r.answer.points) }} / {{ '%g'|format(r.answer.max_points) }}</span>
+      </div>
+      {% if r.q.scenario %}<p class="q-scenario">📍 {{ L(r.q.scenario) }}</p>{% endif %}
+      <h3>{{ L(r.q.prompt) }}</h3>
+      <div class="answer-cols">
+        <div>
+          <small>{{ t('your_answer') }}</small>
+          <ul>{% for g in r.given %}<li>{{ L(g) }}</li>{% else %}<li class="muted">— {{ t('no_answer') }}</li>{% endfor %}</ul>
+        </div>
+        <div>
+          <small>{{ t('correct_answer') }}</small>
+          <ul class="is-correct-list">{% for c in r.correct %}<li>{{ L(c) }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+      <div class="answer-explain"><b>💡 {{ t('explanation') }}:</b> {{ L(r.q.explanation) }}</div>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

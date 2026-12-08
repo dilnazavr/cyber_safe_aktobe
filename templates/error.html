@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · {{ t('app_title') }}{% endblock %}
+{% block content %}
+<section class="panel center">
+  {% with mascot_state='warning', mascot_class='mascot-small' %}{% include "_mascot.html" %}{% endwith %}
+  <h1>{{ code }}</h1>
+  <p>{{ t('err_' ~ code) }}</p>
+  <a class="btn btn-primary" href="{{ url_for('index') }}">{{ t('home') }}</a>
+</section>
+{% endblock %}

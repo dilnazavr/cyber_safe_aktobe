@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}Админ-панель{% endblock %} · CYBER SAFE AKTOBE</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.svg') }}" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="page-admin">
+<div class="admin-shell">
+  <nav class="admin-side">
+    <a class="brand" href="{{ url_for('admin_dashboard') }}"><img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="32" height="32"><span class="brand-text">CYBER SAFE <b>ADMIN</b></span></a>
+    {% set items = [('dashboard','admin_dashboard','📊 Обзор'),('registrations','admin_registrations','🧒 Школьники'),('attempts','admin_attempts','📝 Попытки тестов'),('statistics','admin_statistics','📈 Статистика'),('schools','admin_schools','🏫 Школы и районы'),('content','admin_content','🎬 Контент')] %}
+    {% for perm, ep, label in items %}{% if can(perm) %}
+      <a href="{{ url_for(ep) }}" class="admin-link {{ 'is-active' if request.endpoint == ep }}">{{ label }}</a>
+    {% endif %}{% endfor %}
+    {% if can('export') %}
+      <div class="admin-sep">Экспорт Excel</div>
+      <a class="admin-link" href="{{ url_for('admin_export', kind='registrations') }}">⬇ Школьники</a>
+      <a class="admin-link" href="{{ url_for('admin_export', kind='attempts') }}">⬇ Попытки</a>
+      <a class="admin-link" href="{{ url_for('admin_export', kind='progress') }}">⬇ Прогресс</a>
+    {% endif %}
+    <form method="post" action="{{ url_for('admin_logout') }}" class="admin-user">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <span>{{ admin.username }} · {{ admin.role.name }}</span>
+      <button class="btn btn-ghost btn-sm" type="submit">Выйти</button>
+    </form>
+  </nav>
+  <main class="admin-main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}<div class="flash flash-{{ cat }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "admin.html" %}
+{% block title %}Статистика{% endblock %}
+{% block content %}
+<h1>📈 Статистика</h1>
+<p>Уникальных школьников: <b>{{ stats.unique_students }}</b> · сдавали тесты: <b>{{ stats.students_tested }}</b> · попыток тестов: <b>{{ stats.quiz_attempts }}</b> · сертификатов: <b>{{ stats.certificates }}</b></p>
+<section class="chart-grid two">
+  <div class="panel"><canvas data-chart="{{ charts.districts|tojson|forceescape }}"></canvas></div>
+  <div class="panel"><canvas data-chart="{{ charts.grades|tojson|forceescape }}"></canvas></div>
+</section>
+<h2>Модули</h2>
+<div class="table-wrap panel"><table>
+  <thead><tr><th>Модуль</th><th>Начали урок</th><th>Завершили урок</th><th>Школьников в тесте</th><th>Попыток</th><th>Сдали</th><th>Средний лучший %</th></tr></thead>
+  <tbody>{% for m in stats.modules %}<tr><td>{{ m.module.icon }} {{ m.module.title.ru }}</td><td>{{ m.students_started }}</td><td>{{ m.learning_completed }}</td><td>{{ m.students_tested }}</td><td>{{ m.attempts }}</td><td>{{ m.students_passed }}</td><td>{{ m.avg_best_percent }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% macro table(title, rows) %}
+<h2>{{ title }}</h2>
+<div class="table-wrap panel"><table>
+  <thead><tr><th>Название</th><th>Школьников</th><th>С сертификатом</th><th>Средний лучший %</th></tr></thead>
+  <tbody>{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.students }}</td><td>{{ r.certified }}</td><td>{{ r.avg }}</td></tr>{% else %}<tr><td colspan="4">Нет данных.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endmacro %}
+{{ table('Районы', districts) }}
+{{ table('Классы', grades) }}
+{{ table('Школы (топ-50)', schools) }}
+<h2>Самые сложные вопросы</h2>
+<div class="table-wrap panel"><table>
+  <thead><tr><th>ID</th><th>Вопрос</th><th>Ответов</th><th>Полностью верно, %</th></tr></thead>
+  <tbody>{% for q in hardest %}<tr><td>{{ q.id }}</td><td class="wrap">{{ q.text }}</td><td>{{ q.answers }}</td><td>{{ q.pct_correct }}</td></tr>{% else %}<tr><td colspan="4">Нет данных.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

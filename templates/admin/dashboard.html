@@ -1,0 +1,25 @@
+{% extends "admin.html" %}
+{% block title %}Обзор{% endblock %}
+{% block content %}
+<h1>📊 Обзор</h1>
+<p class="muted">Уникальные школьники и попытки тестов считаются отдельно: один ученик может пересдавать тест сколько угодно раз.</p>
+<section class="stat-grid">
+  <div class="stat"><b>{{ stats.unique_students }}</b><span>Уникальных школьников</span></div>
+  <div class="stat"><b>{{ stats.students_started }}</b><span>Начали обучение</span></div>
+  <div class="stat"><b>{{ stats.students_tested }}</b><span>Сдавали тесты</span></div>
+  <div class="stat stat-alt"><b>{{ stats.quiz_attempts }}</b><span>Попыток тестов</span></div>
+  <div class="stat"><b>{{ stats.certificates }}</b><span>Сертификатов</span></div>
+</section>
+<section class="chart-grid">
+  <div class="panel"><canvas data-chart="{{ charts.districts|tojson|forceescape }}"></canvas></div>
+  <div class="panel"><canvas data-chart="{{ charts.grades|tojson|forceescape }}"></canvas></div>
+  <div class="panel"><canvas data-chart="{{ charts.modules|tojson|forceescape }}"></canvas></div>
+</section>
+{% if logs %}
+<h2>Журнал действий</h2>
+<div class="table-wrap panel"><table>
+  <thead><tr><th>Время (UTC)</th><th>Администратор</th><th>Действие</th><th>Детали</th></tr></thead>
+  <tbody>{% for l in logs %}<tr><td>{{ l.created_at.strftime('%d.%m %H:%M') }}</td><td>{{ l.admin.username if l.admin else '—' }}</td><td>{{ l.action }}</td><td>{{ l.details }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+{% endblock %}

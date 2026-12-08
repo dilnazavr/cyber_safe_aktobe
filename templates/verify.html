@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ t('verify') }} · {{ t('app_title') }}{% endblock %}
+{% block content %}
+<section class="panel center verify">
+  <h1>🔎 {{ t('verify') }}</h1>
+  <form class="verify-form" method="get" action="{{ url_for('verify_certificate') }}">
+    <input name="number" value="{{ number }}" placeholder="CSA-2026-1A2B3C4D" maxlength="24" class="code-input" aria-label="{{ t('verify') }}">
+    <button class="btn btn-primary" type="submit">{{ t('check') }}</button>
+  </form>
+  <p class="muted small">{{ t('verify_hint') }}</p>
+  {% if cert %}
+    <div class="verify-result is-ok">
+      <div class="big-emoji">✅</div>
+      <h2>{{ t('verify_ok') }}</h2>
+      <p><b>{{ holder }}</b> · {{ N(cert.student.school) }}</p>
+      <p class="muted">№ {{ cert.code }} · {{ t('issued') }}: {{ cert.issued_at.strftime('%d.%m.%Y') }} · {{ t('total_score') }}: {{ '%g'|format(cert.total_score) }} / {{ '%g'|format(cert.max_score) }}</p>
+    </div>
+  {% elif searched %}
+    <div class="verify-result is-bad"><div class="big-emoji">❓</div><h2>{{ t('verify_bad') }}</h2><p>{{ number }}</p></div>
+  {% endif %}
+</section>
+{% endblock %}

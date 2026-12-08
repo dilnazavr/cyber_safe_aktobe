@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ t('quiz') }}: {{ L(module.title) }} · {{ t('app_title') }}{% endblock %}
+{% block body_class %}page-quiz{% endblock %}
+{% block topnav %}
+  <a class="nav-link" href="{{ url_for('dashboard') }}">← <span class="hide-sm" data-ui="to_dashboard">{{ t('to_dashboard') }}</span></a>
+{% endblock %}
+{% block content %}
+<div class="quiz" id="quiz" style="--mc: {{ module.color }}"
+     data-api-base="{{ url_for('api_quiz', module_id=module.id)|replace('/quiz', '') }}" data-lang="{{ lang }}">
+  <div class="quiz-head">
+    <div>
+      <span class="module-badge">{{ module.icon }} {{ t('module') }} {{ module.number }}</span>
+      <h1>② <span data-ui="quiz">{{ t('quiz') }}</span>: {{ L(module.title) }}</h1>
+    </div>
+    {% with mascot_state='thinking', mascot_class='mascot-small' %}{% include "_mascot.html" %}{% endwith %}
+  </div>
+  <div class="q-dots" id="qDots"></div>
+  <section class="q-card panel" id="qCard" aria-live="polite"><div class="loading">…</div></section>
+  <div class="quiz-nav">
+    <button type="button" class="btn btn-ghost" id="qPrev" disabled>‹ <span data-ui="back">{{ t('back') }}</span></button>
+    <span class="counter" id="qCounter"></span>
+    <button type="button" class="btn btn-primary" id="qNext"><span data-ui="next">{{ t('next') }}</span> ›</button>
+    <button type="button" class="btn btn-primary btn-submit" id="qSubmit" hidden>✔ <span data-ui="submit">{{ t('submit') }}</span></button>
+  </div>
+  <p class="muted small center" id="qHint"></p>
+  <div class="lesson-error" id="quizError" hidden>{{ t('error') }}</div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scenes.js') }}"></script>
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

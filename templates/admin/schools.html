@@ -1,0 +1,43 @@
+{% extends "admin.html" %}
+{% block title %}Школы и районы{% endblock %}
+{% block content %}
+<h1>🏫 Школы и районы</h1>
+<section class="admin-forms">
+  <form class="panel form-card" method="post" action="{{ url_for('admin_district_add') }}">
+    <h2>Добавить район</h2>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Регион<select name="region_id" required>{% for r in regions %}<option value="{{ r.id }}">{{ r.name_ru }}</option>{% endfor %}</select></label>
+    <label>Название (RU)<input name="name_ru" required maxlength="200"></label>
+    <label>Атауы (KZ)<input name="name_kk" maxlength="200"></label>
+    <button class="btn btn-primary btn-sm" type="submit">Добавить</button>
+  </form>
+  <form class="panel form-card" method="post" action="{{ url_for('admin_school_add') }}">
+    <h2>Добавить школу</h2>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Район<select name="district_id" required>{% for d in districts %}<option value="{{ d.id }}">{{ d.name_ru }}</option>{% endfor %}</select></label>
+    <label>Название (RU)<input name="name_ru" required maxlength="250"></label>
+    <label>Атауы (KZ)<input name="name_kk" maxlength="250"></label>
+    <label class="check"><input type="checkbox" name="is_demo"> <span>DEMO-запись</span></label>
+    <button class="btn btn-primary btn-sm" type="submit">Добавить</button>
+  </form>
+  <form class="panel form-card" method="post" action="{{ url_for('admin_school_import') }}" enctype="multipart/form-data">
+    <h2>Импорт CSV</h2>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <p class="muted small">UTF-8, столбцы <code>region,district,school</code>, по желанию <code>region_kk,district_kk,school_kk</code>. Загружайте только проверенный официальный список, затем скройте DEMO-школы.</p>
+    <label>Файл<input type="file" name="file" accept=".csv" required></label>
+    <button class="btn btn-primary btn-sm" type="submit">Импортировать</button>
+  </form>
+</section>
+<div class="table-wrap panel"><table>
+  <thead><tr><th>Район</th><th>Школа</th><th>Тип</th><th>Статус</th><th></th></tr></thead>
+  <tbody>
+  {% for s, d in schools %}
+    <tr><td>{{ d.name_ru }}</td><td>{{ s.name_ru }}</td><td>{{ 'DEMO' if s.is_demo else 'официальная' }}</td><td>{{ 'показана' if s.is_active else 'скрыта' }}</td>
+      <td><form method="post" action="{{ url_for('admin_school_toggle', school_id=s.id) }}" data-confirm="{{ 'Скрыть' if s.is_active else 'Показать' }} школу «{{ s.name_ru }}»?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-ghost btn-sm" type="submit">{{ 'Скрыть' if s.is_active else 'Показать' }}</button></form></td></tr>
+  {% else %}<tr><td colspan="5">Нет школ.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+<p class="muted small">Показаны первые 500 записей. Скрытые школы не видны в форме регистрации, но уже зарегистрированные ученики сохраняются.</p>
+{% endblock %}

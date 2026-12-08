@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Вход для администраторов · CYBER SAFE AKTOBE{% endblock %}
+{% block content %}
+<form class="panel form-card narrow-card" method="post">
+  <h1>🔐 Админ-панель</h1>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Логин<input name="username" required maxlength="60" autocomplete="username"></label>
+  <label>Пароль<input type="password" name="password" required autocomplete="current-password"></label>
+  <button class="btn btn-primary" type="submit">Войти</button>
+</form>
+{% endblock %}

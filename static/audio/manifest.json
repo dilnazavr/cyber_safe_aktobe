@@ -1,0 +1,1010 @@
+{
+ "audio/m1_s01_ru.mp3": {
+  "source": "aldanba/public/audio/ru-7xx2os1i989a2.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Это Ерлан, он водитель. Он копит деньги на учёбу детям."
+ },
+ "audio/m1_s01_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1oioly51vruywb.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бұл — Ерлан, жүргізуші. Ол балаларының оқуына ақша жинап жүр."
+ },
+ "audio/m1_s02_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1f6ge081vkbedu.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "В соцсети появилась реклама: «Наш бот сам торгует на бирже. Доход тридцать процентов в месяц!»"
+ },
+ "audio/m1_s02_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1fhba6p1h02z0z.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Әлеуметтік желіде жарнама шықты: «Біздің бот биржада өзі сауда жасайды. Айына отыз пайыз табыс!»"
+ },
+ "audio/m1_s03_ru.mp3": {
+  "source": "aldanba/public/audio/ru-14l949wocf1u2.mp3",
+  "lang": "ru",
+  "voice": "s",
+  "text": "Никакого риска, доход гарантирован! Приведёте друзей — получите дополнительный бонус."
+ },
+ "audio/m1_s03_kk.mp3": {
+  "source": "aldanba/public/audio/kk-14uael21lx9wdc.mp3",
+  "lang": "kk",
+  "voice": "s",
+  "text": "Ешқандай тәуекел жоқ, табысқа кепілдік береміз! Достарыңызды әкелсеңіз, қосымша бонус аласыз."
+ },
+ "audio/m1_s04_ru.mp3": {
+  "source": "aldanba/public/audio/ru-37zm6gr9mhci.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Бот обещает сорок процентов дохода в месяц. Что это?"
+ },
+ "audio/m1_s04_kk.mp3": {
+  "source": "aldanba/public/audio/kk-i9x7yx1rmrjfz.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бот айына қырық пайыз табыс уәде етеді. Бұл не?"
+ },
+ "audio/m1_s04_explain_ru.mp3": {
+  "source": "aldanba/public/audio/ru-15w09nbiybkhp.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Обещание такого огромного дохода — признак обмана."
+ },
+ "audio/m1_s04_explain_kk.mp3": {
+  "source": "aldanba/public/audio/kk-9j2slrqev7d1.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Мұндай үлкен табыс уәдесі — алаяқтықтың белгісі."
+ },
+ "audio/m1_s05_ru.mp3": {
+  "source": "aldanba/public/audio/ru-6bmdacp72pbu.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Ерлан вложил пятьдесят тысяч тенге. Через месяц ему правда пришло пятнадцать тысяч!"
+ },
+ "audio/m1_s05_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1wio7986y35be.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Ерлан елу мың теңге салды. Бір айдан кейін оған шынымен он бес мың теңге келді!"
+ },
+ "audio/m1_s06_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1rwcm0n8fvc51.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Он обрадовался, вложил все сбережения и позвал брата и соседа."
+ },
+ "audio/m1_s06_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1qrcmo1651khe.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Ол қуанып кетті. Бар жинағын салды, ағасы мен көршісін де шақырды."
+ },
+ "audio/m1_s07_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1nsjtvqb7izk8.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Но это была пирамида. Первая выплата — деньги новых вкладчиков. Её дали, чтобы вызвать доверие."
+ },
+ "audio/m1_s07_kk.mp3": {
+  "source": "aldanba/public/audio/kk-142y6a81psqd32.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бірақ бұл пирамида еді. Алғашқы табыс — жаңа адамдардың ақшасы. Оны адамдар сенсін деп берді."
+ },
+ "audio/m1_s08_ru.mp3": {
+  "source": "aldanba/public/audio/ru-wb262b1irplqt.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Однажды сайт закрылся, «консультант» пропал. Деньги исчезли у всех."
+ },
+ "audio/m1_s08_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1390yrp47dwtz.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бір күні сайт жабылды, «кеңесші» хабарсыз жоғалды. Бәрінің ақшасы күйіп кетті."
+ },
+ "audio/m1_s09_ru.mp3": {
+  "source": "aldanba/public/audio/ru-182966l1duamkv.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Ерлан потерял не только свои деньги, но и доверие близких."
+ },
+ "audio/m1_s09_kk.mp3": {
+  "source": "aldanba/public/audio/kk-4si5jb130qc5l.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Ерлан өз ақшасынан ғана емес, жақындарының сенімінен де айырылды."
+ },
+ "audio/m1_s10_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1qrijpqs383uk.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Тридцать процентов в месяц, гарантии, «приведи друга» — это признаки пирамиды."
+ },
+ "audio/m1_s10_kk.mp3": {
+  "source": "aldanba/public/audio/kk-hailyryx14px.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Айына отыз пайыз, кепілдік, «досыңды әкел» — бұл пирамиданың белгілері."
+ },
+ "audio/m1_s11_ru.mp3": {
+  "source": "aldanba/public/audio/ru-59sd3d152gujn.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "В настоящих инвестициях никто не гарантирует большой доход. Не верьте первой выплате — это приманка."
+ },
+ "audio/m1_s11_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1kc7mld113hycv.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Нағыз инвестицияда ешкім үлкен табысқа кепілдік бермейді. Алғашқы төлемге сенбеңіз — бұл жем."
+ },
+ "audio/m1_s12_ru.mp3": {
+  "source": "aldanba/public/audio/ru-dv8ci7qxq7m9.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Не спешите вкладывать, посоветуйтесь с семьёй. Доверяйте только банкам и компаниям с лицензией."
+ },
+ "audio/m1_s12_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1rmakt61cef8ns.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Ақша салуға асықпаңыз, отбасыңызбен ақылдасыңыз. Тек лицензиясы бар банктер мен компанияларға сеніңіз."
+ },
+ "audio/m1_s13_ru.mp3": {
+  "source": "aldanba/public/audio/ru-p6g7i1ssptkc.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Это Гульнар, молодая мама. Она сидит дома с малышом."
+ },
+ "audio/m1_s13_kk.mp3": {
+  "source": "aldanba/public/audio/kk-ulsvcsfjn2fy.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бұл — Гүлнар, жас ана. Ол кішкентай баласымен үйде отыр."
+ },
+ "audio/m1_s14_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1uu32lwq4e31q.mp3",
+  "lang": "ru",
+  "voice": "s",
+  "text": "Здравствуйте! Вам положена дополнительная выплата на ребёнка. Нужно только подтвердить данные."
+ },
+ "audio/m1_s14_kk.mp3": {
+  "source": "aldanba/public/audio/kk-froobq1vanrwk.mp3",
+  "lang": "kk",
+  "voice": "s",
+  "text": "Сәлеметсіз бе! Сізге балаға қосымша жәрдемақы тағайындалды. Тек деректеріңізді растау керек."
+ },
+ "audio/m1_s15_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1enzrnk2vwzf6.mp3",
+  "lang": "ru",
+  "voice": "s",
+  "text": "Напишите ваш ИИН и сфотографируйтесь с удостоверением личности в руке."
+ },
+ "audio/m1_s15_kk.mp3": {
+  "source": "aldanba/public/audio/kk-52shj18dye6x.mp3",
+  "lang": "kk",
+  "voice": "s",
+  "text": "ЖСН-іңізді жазыңыз және жеке куәлігіңізді қолыңызға ұстап, суретке түсіңіз."
+ },
+ "audio/m1_s16_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1lu6gsa179e41k.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Не давайте никому фото удостоверения, коды из SMS, пароль от портала госуслуг и ЭЦП. Настоящие службы не просят это по телефону."
+ },
+ "audio/m1_s16_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1hwgnoi1qw8xo4.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Куәлік фотосын, SMS-кодты, мемлекеттік қызметтер порталының құпиясөзін және ЭЦҚ-ны ешкімге бермеңіз. Нағыз мекемелер мұны телефонмен сұрамайды."
+ },
+ "audio/m1_s17_ru.mp3": {
+  "source": "aldanba/public/audio/ru-5oiwbmjhr76g.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Гульнар обрадовалась и всё отправила. Мошенники нарочно обманывают хорошими новостями."
+ },
+ "audio/m1_s17_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1tglrmk1ox2iau.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Гүлнар қуанып, бәрін жіберді. Алаяқтар әдейі жақсы жаңалықпен алдайды."
+ },
+ "audio/m1_s18_ru.mp3": {
+  "source": "aldanba/public/audio/ru-fxts271f6bmq9.mp3",
+  "lang": "ru",
+  "voice": "s",
+  "text": "Сейчас придёт SMS-код. Назовите его, и я оформлю выплату."
+ },
+ "audio/m1_s18_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1h7kr8cijmcoa.mp3",
+  "lang": "kk",
+  "voice": "s",
+  "text": "Қазір SMS-код келеді. Соны айтыңыз, мен жәрдемақыны рәсімдеп беремін."
+ },
+ "audio/m1_s19_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1e1fq037babq9.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Через час пришло SMS: на её имя оформлен кредит. Деньги мошенники сразу забрали."
+ },
+ "audio/m1_s19_kk.mp3": {
+  "source": "aldanba/public/audio/kk-8amdvq4r35r4.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бір сағаттан кейін SMS келді: оның атына несие рәсімделіпті. Ақшаны алаяқтар бірден алып кетті."
+ },
+ "audio/m1_s20_ru.mp3": {
+  "source": "aldanba/public/audio/ru-lwdh3d7p48qf.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "А долг теперь требуют с Гульнар. По её данным и коду мошенники оформили кредит от её имени."
+ },
+ "audio/m1_s20_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1js72gf1m9rych.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Ал қарызды енді Гүлнардан сұрайды. Алаяқтар Гүлнардың деректері мен кодын пайдаланып, оның атынан несие алды."
+ },
+ "audio/m1_s21_ru.mp3": {
+  "source": "aldanba/public/audio/ru-14rhqkfigcsx1.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Через портал госуслуг можно установить запрет на кредиты на своё имя. Если обманули — сразу звоните 102."
+ },
+ "audio/m1_s21_kk.mp3": {
+  "source": "aldanba/public/audio/kk-3wqbv913mhfhn.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Мемлекеттік қызметтер порталы арқылы өз атыңызға несие алуға тыйым салуға болады. Алданып қалсаңыз — бірден 102-ге қоңырау шалыңыз."
+ },
+ "audio/m2_s01_ru.mp3": {
+  "source": "aldanba/public/audio/ru-dqdvhp1npkggf.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Это Нурлан, ему семнадцать, он учится в колледже. Он копит на новый телефон."
+ },
+ "audio/m2_s01_kk.mp3": {
+  "source": "aldanba/public/audio/kk-ud0kdigadfcw.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бұл — Нұрлан, он жеті жаста, колледжде оқиды. Ол жаңа телефонға ақша жинап жүр."
+ },
+ "audio/m2_s02_ru.mp3": {
+  "source": "aldanba/public/audio/ru-15sbowv11b5b8p.mp3",
+  "lang": "ru",
+  "voice": "s",
+  "text": "Привет, братишка! Заработаешь, ничего не делая. На карту придут деньги, а ты переведёшь их на номер, который я скажу."
+ },
+ "audio/m2_s02_kk.mp3": {
+  "source": "aldanba/public/audio/kk-hhltbq1vb1su4.mp3",
+  "lang": "kk",
+  "voice": "s",
+  "text": "Сәлем, бауырым! Ештеңе істемей-ақ ақша табасың. Картаңа ақша түседі, сен оны мен айтқан нөмірге жібересің."
+ },
+ "audio/m2_s03_ru.mp3": {
+  "source": "aldanba/public/audio/ru-z29xsx14c7uj.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Незнакомец предлагает принимать переводы на вашу карту, пересылать дальше и обещает вознаграждение. Что делаете?"
+ },
+ "audio/m2_s03_kk.mp3": {
+  "source": "aldanba/public/audio/kk-2qyzaagrxgqk.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бейтаныс адам картаңызға аударым қабылдап, әрі қарай жіберуді ұсынып, сыйақы уәде етеді. Не істейсіз?"
+ },
+ "audio/m2_s03_explain_ru.mp3": {
+  "source": "aldanba/public/audio/ru-3c6e49f48d43.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "За деньги мошенников, прошедшие через вашу карту, отвечаете вы; не отдавайте карту никому."
+ },
+ "audio/m2_s03_explain_kk.mp3": {
+  "source": "aldanba/public/audio/kk-z3cekm18ryoeg.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Картаңыз арқылы өткен алаяқтардың ақшасы үшін жауапты сіз боласыз; картаңызды ешкімге бермеңіз."
+ },
+ "audio/m2_s04_ru.mp3": {
+  "source": "aldanba/public/audio/ru-xytizzv5np1p.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Нурлан подумал: «Это же просто, я никого не обманываю». Но он не знает, откуда эти деньги."
+ },
+ "audio/m2_s04_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1a1be9x1bqx8rr.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Нұрлан ойлады: «Оңай ғой, мен ешкімді алдамаймын». Бірақ бұл ақшаның қайдан келетінін ол білмейді."
+ },
+ "audio/m2_s05_ru.mp3": {
+  "source": "aldanba/public/audio/ru-138ivalavudkf.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "На самом деле это деньги, которые мошенники украли у другого человека, например у бабушки."
+ },
+ "audio/m2_s05_kk.mp3": {
+  "source": "aldanba/public/audio/kk-ri4w2ljl0aw3.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Шын мәнінде бұл — алаяқтар басқа біреуден, мысалы, бір әжеден ұрлаған ақша."
+ },
+ "audio/m2_s06_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1x7szt1dsnwj3.mp3",
+  "lang": "ru",
+  "voice": "s",
+  "text": "Молодец! А если сдашь нам карту в аренду, будем платить двадцать тысяч в месяц. Тебе ничего не будет."
+ },
+ "audio/m2_s06_kk.mp3": {
+  "source": "aldanba/public/audio/kk-12ps4z1ihc7ff.mp3",
+  "lang": "kk",
+  "voice": "s",
+  "text": "Жарайсың! Ал картаңды бізге жалға берсең, айына жиырма мың төлейміз. Саған ештеңе болмайды."
+ },
+ "audio/m2_s07_ru.mp3": {
+  "source": "aldanba/public/audio/ru-naiznhxubpcf.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Знакомый предлагает сдать ему карту за двадцать тысяч тенге в месяц. Что сделаешь?"
+ },
+ "audio/m2_s07_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1c7zy6cqx8fwq.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Таныс бала картаңды айына жиырма мың теңгеге жалға беруді ұсынады. Не істейсің?"
+ },
+ "audio/m2_s07_explain_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1ww17ret9355s.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Ни старую, ни новую карту никому не отдаём — это преступление."
+ },
+ "audio/m2_s07_explain_kk.mp3": {
+  "source": "aldanba/public/audio/kk-jliqijbg4kl9.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Ескі де, жаңа да картаңды ешкімге бермейміз — бұл қылмыс."
+ },
+ "audio/m2_s08_ru.mp3": {
+  "source": "aldanba/public/audio/ru-12smbcudup78k.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Нурлан перевёл деньги дальше. На следующий день банк заблокировал его карту."
+ },
+ "audio/m2_s08_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1vy8r1v47b7lx.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Нұрлан ақшаны әрі қарай жіберді. Келесі күні банк оның картасын бұғаттап тастады."
+ },
+ "audio/m2_s09_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1pwqytr1s9moi9.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "След украденных денег привёл к карте Нурлана. Полиция пришла сначала к нему, а мошенники исчезли."
+ },
+ "audio/m2_s09_kk.mp3": {
+  "source": "aldanba/public/audio/kk-ftfdr81wznsi.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Ұрланған ақшаның ізі Нұрланның картасына апарды. Полиция алдымен оған келді, ал алаяқтар жоғалып кетті."
+ },
+ "audio/m2_s10_ru.mp3": {
+  "source": "aldanba/public/audio/ru-17stisq1lvgxvk.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Запомни: в Казахстане пропускать чужие деньги через свою карту или продавать карту — это уголовное преступление."
+ },
+ "audio/m2_s10_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1i163k19fv9ma.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Есте сақта: Қазақстанда бөтен ақшаны картаң арқылы өткізу немесе картаңды сату — бұл қылмыс."
+ },
+ "audio/m2_s11_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1e24p60tj56ba.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Подумай: деньги просто так не дают. Просят карту или переслать деньги дальше — это ловушка."
+ },
+ "audio/m2_s11_kk.mp3": {
+  "source": "aldanba/public/audio/kk-cl0x4t1qe3ghr.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Ойлан: ақшаны текке ешкім бермейді. Картаңды сұраса немесе ақшаны әрі жіберуді өтінсе — бұл тұзақ."
+ },
+ "audio/m2_s12_ru.mp3": {
+  "source": "aldanba/public/audio/ru-vud77r14p1qrl.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Незнакомец перевёл вам деньги и пишет «ошибся, верните». Что делаете?"
+ },
+ "audio/m2_s12_kk.mp3": {
+  "source": "aldanba/public/audio/kk-ws3ahz1br26kp.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Картаңызға бейтаныс адам ақша аударып, «қателесіп жібердім, қайтарыңыз» деп жазды. Не істейсіз?"
+ },
+ "audio/m2_s12_explain_ru.mp3": {
+  "source": "aldanba/public/audio/ru-6gypaa1l7j93k.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Такой перевод часто часть мошеннической схемы; возвращайте деньги только через банк."
+ },
+ "audio/m2_s12_explain_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1qczvof1htl9fh.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Мұндай аударым жиі алаяқтық схемасының бөлігі; ақшаны банк арқылы ғана қайтарыңыз."
+ },
+ "audio/m2_s13_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1sqlqy1o1wlez.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Карта, ПИН-код и банковское приложение — только твои. Не давай их ни другу, ни «работодателю»."
+ },
+ "audio/m2_s13_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1940zesmhfnnm.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Карта, PIN-код және банк қосымшасы — тек сенікі. Оларды досыңа да, «жұмыс берушіге» де берме."
+ },
+ "audio/m2_s14_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1h1jqru1rdldco.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Пришло такое предложение — расскажи родителям. Упали чужие деньги — сразу звони в банк по номеру на карте."
+ },
+ "audio/m2_s14_kk.mp3": {
+  "source": "aldanba/public/audio/kk-r9hqs0py1vqy.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Мұндай ұсыныс келсе, ата-анаңа айт. Картаңа бөтен ақша түссе, бірден банкке картадағы нөмір арқылы хабарлас."
+ },
+ "audio/m3_s01_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1fmpt8ibq43fc.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Это Дана, студентка. Она заказала платье в интернет-магазине и ждёт посылку."
+ },
+ "audio/m3_s01_kk.mp3": {
+  "source": "aldanba/public/audio/kk-catyo61omgy6w.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бұл — Дана, университет студенті. Ол интернет-дүкеннен көйлек алып, сәлемдемесін күтіп жүр."
+ },
+ "audio/m3_s02_ru.mp3": {
+  "source": "aldanba/public/audio/ru-h2xy2s01pyo.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Однажды пришло SMS: посылка застряла на почте, за доставку нужно доплатить совсем немного."
+ },
+ "audio/m3_s02_kk.mp3": {
+  "source": "aldanba/public/audio/kk-m9cp2q1tbt9n0.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бір күні SMS келді: сәлемдеме поштада тұрып қалыпты, жеткізуге аз ғана ақша төлеу керек екен."
+ },
+ "audio/m3_s02_explain_ru.mp3": {
+  "source": "aldanba/public/audio/ru-ja42msd0p73i.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Посылку проверяем только в официальном приложении."
+ },
+ "audio/m3_s02_explain_kk.mp3": {
+  "source": "aldanba/public/audio/kk-q5z4s81eiw9d6.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Сәлемдемені тек ресми қосымшадан тексереміз."
+ },
+ "audio/m3_s03_ru.mp3": {
+  "source": "aldanba/public/audio/ru-cmnsbqojorb8.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Дана сразу нажала на ссылку. Мошенники шлют такие SMS тысячам людей — кто-то обязательно ждёт посылку."
+ },
+ "audio/m3_s03_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1gulgvp1m59miv.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Дана ойланбастан сілтемені басты. Алаяқтар мұндай SMS-ті мыңдаған адамға жібереді — біреуі міндетті түрде сәлемдеме күтіп отырады."
+ },
+ "audio/m3_s04_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1xokl4x182becr.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Сайт похож на сайт почты. Он попросил номер карты, срок действия и CVV с обратной стороны."
+ },
+ "audio/m3_s04_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1jkdehnbt0hp9.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Сайт поштаның сайтына ұқсайды. Ол карта нөмірін, мерзімін және артындағы CVV-ді сұрады."
+ },
+ "audio/m3_s05_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1kq9k5d18myonj.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Потом пришёл код от банка. Дана ввела на сайте и его."
+ },
+ "audio/m3_s05_kk.mp3": {
+  "source": "aldanba/public/audio/kk-9qkvwn1e61qn1.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Сосын банктен SMS-код келді. Дана оны да сайтқа енгізді."
+ },
+ "audio/m3_s06_ru.mp3": {
+  "source": "aldanba/public/audio/ru-y5jeqpir15vb.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Ушли не 350 тенге, а все деньги с карты. Сайт был поддельным, данные попали к мошенникам."
+ },
+ "audio/m3_s06_kk.mp3": {
+  "source": "aldanba/public/audio/kk-fc1ntr1v7savd.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "350 теңге емес, картадағы бүкіл ақша кетті. Сайт жалған екен, деректерді алаяқтар алды."
+ },
+ "audio/m3_s07_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1ywt3ol64qw67.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Такие SMS бывают и другими. Например, «у вас штраф» или «уведомление от госуслуг»."
+ },
+ "audio/m3_s07_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1w94aaz99is0h.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Мұндай SMS басқаша да келеді. Мысалы, «айыппұлыңыз бар» немесе «мемлекеттік қызметтерден хабарлама»."
+ },
+ "audio/m3_s08_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1tt7wiy1igwcn0.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Или пугают: «карта заблокирована». Во всех случаях ссылка ведёт на поддельный сайт."
+ },
+ "audio/m3_s08_kk.mp3": {
+  "source": "aldanba/public/audio/kk-oz4om41vcx6di.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Немесе «картаңыз бұғатталды» деп қорқытады. Бәрінде сілтеме бір жерге — жалған сайтқа апарады."
+ },
+ "audio/m3_s09_ru.mp3": {
+  "source": "aldanba/public/audio/ru-aqjx17pu7uht.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Запомните: странная ссылка, спешка и просьба ввести данные карты — признаки мошенника."
+ },
+ "audio/m3_s09_kk.mp3": {
+  "source": "aldanba/public/audio/kk-xjrn151sua2xz.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Есте сақтаңыз: оғаш сілтеме, асықтыру және карта деректерін сұрау — алаяқтың белгісі."
+ },
+ "audio/m3_s10_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1il1k5p4scv8v.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Посылку и штрафы проверяйте сами — в официальном приложении или на сайте. Не по ссылке из SMS."
+ },
+ "audio/m3_s10_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1knwwru1c1gr7g.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Сәлемдемені, айыппұлды тек ресми қосымшадан немесе сайттан өзіңіз тексеріңіз. SMS-тегі сілтеме арқылы емес."
+ },
+ "audio/m3_s11_ru.mp3": {
+  "source": "aldanba/public/audio/ru-pwshro9j9com.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Это Ербол, молодой папа. Он выставил детскую коляску на сайт объявлений."
+ },
+ "audio/m3_s11_kk.mp3": {
+  "source": "aldanba/public/audio/kk-m7yol21c6xwgo.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бұл — Ербол, жас әке. Ол хабарландыру сайтына балалар арбасын сатуға қойды."
+ },
+ "audio/m3_s12_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1tiqhfcz61a4i.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Вскоре написал «покупатель». Сказал, что купит коляску, даже не глядя."
+ },
+ "audio/m3_s12_kk.mp3": {
+  "source": "aldanba/public/audio/kk-2um3lp1izlfpv.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Көп ұзамай бір «сатып алушы» жазды. Ол арбаны көрмей-ақ алатынын айтты."
+ },
+ "audio/m3_s13_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1rr1d038gac2l.mp3",
+  "lang": "ru",
+  "voice": "s",
+  "text": "Коляска нравится, беру! На сайте неудобно, давайте перейдём в мессенджер."
+ },
+ "audio/m3_s13_kk.mp3": {
+  "source": "aldanba/public/audio/kk-17lrg1n1gulbzp.mp3",
+  "lang": "kk",
+  "voice": "s",
+  "text": "Арба маған ұнады, аламын! Сайтта ыңғайсыз екен, мессенджерге жазайықшы."
+ },
+ "audio/m3_s14_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1ojvt3h14vjhvj.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Ербол согласился. Но вне сайта его уже никто не защищает — мошенникам это и нужно."
+ },
+ "audio/m3_s14_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1e5co7t1k8ddur.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Ербол келісті. Бірақ сайттан шыққан соң оны ешкім қорғамайды — алаяқтарға дәл осы керек."
+ },
+ "audio/m3_s15_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1jc4zjj1sinsn5.mp3",
+  "lang": "ru",
+  "voice": "s",
+  "text": "Я уже оплатил. Чтобы получить деньги, перейдите по ссылке и введите данные карты."
+ },
+ "audio/m3_s15_kk.mp3": {
+  "source": "aldanba/public/audio/kk-11ib14jtlv1hl.mp3",
+  "lang": "kk",
+  "voice": "s",
+  "text": "Мен ақшаны төлеп қойдым. Оны алу үшін мына сілтемеге өтіп, карта деректеріңізді енгізіңіз."
+ },
+ "audio/m3_s15_explain_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1tcjp95xjiaaj.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Для получения денег ссылка не нужна. Такая ссылка крадёт данные карты."
+ },
+ "audio/m3_s15_explain_kk.mp3": {
+  "source": "aldanba/public/audio/kk-zt6hiwcqyaj6.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Ақша алу үшін сілтеме керек емес. Мұндай сілтеме карта деректерін ұрлайды."
+ },
+ "audio/m3_s16_ru.mp3": {
+  "source": "aldanba/public/audio/ru-8nch10cniq32.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Сайт просил CVV и код из SMS, чтобы «получить деньги». Для получения денег они никогда не нужны."
+ },
+ "audio/m3_s16_kk.mp3": {
+  "source": "aldanba/public/audio/kk-808vln11jmweh.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Сайт «ақшаны алу» үшін CVV мен SMS-кодты сұрады. Ақша алу үшін бұлар ешқашан керек емес."
+ },
+ "audio/m3_s17_ru.mp3": {
+  "source": "aldanba/public/audio/ru-9f125y1ivojdg.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Ербол ввёл данные и потерял все сбережения. А коляска так и осталась дома."
+ },
+ "audio/m3_s17_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1cse5lh1fathbr.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Ербол деректерді енгізді де, бар жинағынан айырылды. Ал арба үйде қалып қойды."
+ },
+ "audio/m3_s18_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1s9tzic1n8kvc2.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Новый смартфон слишком дёшев, а продавец просит полную предоплату. Как поступите?"
+ },
+ "audio/m3_s18_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1v505ef2f4lhl.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Жаңа смартфон тым арзан, ал сатушы толық алдын ала төлем сұрайды. Қалай істейсіз?"
+ },
+ "audio/m3_s18_explain_ru.mp3": {
+  "source": "aldanba/public/audio/ru-pdwpnt1f1jabv.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "После предоплаты товар может не прийти. Безопаснее смотреть и платить при встрече."
+ },
+ "audio/m3_s18_explain_kk.mp3": {
+  "source": "aldanba/public/audio/kk-x5mgyo20ay8u.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Алдын ала төлегеннен кейін тауар келмеуі мүмкін. Кездескенде көріп, сол жерде төлеген қауіпсіз."
+ },
+ "audio/m3_s19_ru.mp3": {
+  "source": "aldanba/public/audio/ru-e5ohyo9h32vy.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Общайтесь только внутри сайта. По возможности смотрите товар вживую и платите на месте."
+ },
+ "audio/m3_s19_kk.mp3": {
+  "source": "aldanba/public/audio/kk-11u8ld5jnfsar.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Тек сайттың ішінде сөйлесіңіз. Мүмкін болса, тауарды көзбе-көз көріп, сол жерде төлеңіз."
+ },
+ "audio/m3_s20_ru.mp3": {
+  "source": "aldanba/public/audio/ru-wglp2ekhjhrc.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Чтобы получить деньги, хватит номера карты. Просят CVV и код из SMS — это мошенник."
+ },
+ "audio/m3_s20_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1qw6h1vb42ji5.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Ақша алу үшін карта нөмірі ғана жеткілікті. CVV мен SMS-кодты сұраса — бұл алаяқ."
+ },
+ "audio/m4_s01_ru.mp3": {
+  "source": "aldanba/public/audio/ru-16rx4fvc5gew5.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Это Алихан, он в пятом классе. Вечером ему написал друг Даурен."
+ },
+ "audio/m4_s01_kk.mp3": {
+  "source": "aldanba/public/audio/kk-vj1jrkwnibke.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бұл — Әлихан, бесінші сыныпта оқиды. Кешке оған досы Дәуреннен хабарлама келді."
+ },
+ "audio/m4_s02_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1ipow7l1k40o1r.mp3",
+  "lang": "ru",
+  "voice": "s",
+  "text": "Привет, друг! Моя племянница участвует в конкурсе рисунков. Проголосуй по ссылке, пожалуйста!"
+ },
+ "audio/m4_s02_kk.mp3": {
+  "source": "aldanba/public/audio/kk-8v4uu618dafgk.mp3",
+  "lang": "kk",
+  "voice": "s",
+  "text": "Сәлем, досым! Жиенім сурет байқауына қатысып жатыр. Мына сілтеме арқылы дауыс берші, өтінемін!"
+ },
+ "audio/m4_s02_explain_ru.mp3": {
+  "source": "aldanba/public/audio/ru-fgron61yvmotc.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Для голосования код из SMS не нужен. Просят код — хотят украсть аккаунт."
+ },
+ "audio/m4_s02_explain_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1ukwiio102xuru.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Дауыс беру үшін SMS-код керек емес. Кодты сұраса, аккаунтыңызды ұрлағысы келеді."
+ },
+ "audio/m4_s03_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1hknc31akobyh.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Сайт попросил номер телефона, чтобы проголосовать. Алихан не задумываясь его ввёл."
+ },
+ "audio/m4_s03_kk.mp3": {
+  "source": "aldanba/public/audio/kk-cckevz1ur9f11.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Сайт дауыс беру үшін телефон нөмірін сұрады. Әлихан ойланбастан нөмірін енгізді."
+ },
+ "audio/m4_s04_ru.mp3": {
+  "source": "aldanba/public/audio/ru-umtnklwm8l1n.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Потом пришёл код от мессенджера. Этот код — ключ от аккаунта."
+ },
+ "audio/m4_s04_kk.mp3": {
+  "source": "aldanba/public/audio/kk-uempjkn6k56a.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Сосын мессенджерден код келді. Бұл код — аккаунтқа кіретін кілт."
+ },
+ "audio/m4_s05_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1oadux81f07zci.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Сайт попросил этот код. Как только Алихан его ввёл, мошенник вошёл в его аккаунт."
+ },
+ "audio/m4_s05_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1yhrpmtt0gbqv.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Сайт сол кодты сұрады. Әлихан оны енгізген сәтте алаяқ оның аккаунтына кіріп алды."
+ },
+ "audio/m4_s06_ru.mp3": {
+  "source": "aldanba/public/audio/ru-jp7o031lj8f6p.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Мессенджер Алихана закрылся. Аккаунт теперь у мошенника."
+ },
+ "audio/m4_s06_kk.mp3": {
+  "source": "aldanba/public/audio/kk-7okgc410hvtqy.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Әлиханның мессенджері жабылып қалды. Аккаунт енді алаяқтың қолында."
+ },
+ "audio/m4_s07_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1n08ktn1nfxe8d.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Мошенник начал писать родным от имени Алихана. Аккаунт Даурена украли точно так же."
+ },
+ "audio/m4_s07_kk.mp3": {
+  "source": "aldanba/public/audio/kk-xp7t6d9qhtwz.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Алаяқ Әлиханның атынан туыстарына жаза бастады. Дәуреннің аккаунтын да дәл осылай ұрлаған екен."
+ },
+ "audio/m4_s08_ru.mp3": {
+  "source": "aldanba/public/audio/ru-xquok7trys7p.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Друг пишет: «Тебе по ошибке пришёл мой код, скажи». Что вы сделаете?"
+ },
+ "audio/m4_s08_kk.mp3": {
+  "source": "aldanba/public/audio/kk-16tnk71jtr8h7.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Досыңыз: «Саған менің кодым қателесіп келді, айтшы» дейді. Не істейсіз?"
+ },
+ "audio/m4_s08_explain_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1a761ic1or62ae.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Этот код — ключ от вашего аккаунта. Кто его просит — мошенник."
+ },
+ "audio/m4_s08_explain_kk.mp3": {
+  "source": "aldanba/public/audio/kk-nlz5376uecl.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бұл код сіздің аккаунтыңыздың кілті. Оны сұраған адам — алаяқ."
+ },
+ "audio/m4_s09_ru.mp3": {
+  "source": "aldanba/public/audio/ru-bx3lkg1sf99zu.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Запомните: ссылка на голосование и просьба ввести номер и код — признаки кражи аккаунта."
+ },
+ "audio/m4_s09_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1o46krk12bbx22.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Есте сақтаңыз: дауыс беру сілтемесі, нөмір мен кодты сұрау — аккаунт ұрлаудың белгісі."
+ },
+ "audio/m4_s10_ru.mp3": {
+  "source": "aldanba/public/audio/ru-o68bnx1lc3bun.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Код от мессенджера — ключ от аккаунта. Не говорите его никому, даже лучшему другу."
+ },
+ "audio/m4_s10_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1dkbg9ie0craw.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Мессенджердің коды — аккаунттың кілті. Оны ешкімге, тіпті ең жақын досыңызға да айтпаңыз."
+ },
+ "audio/m4_s11_ru.mp3": {
+  "source": "aldanba/public/audio/ru-ryr3rcd27dqa.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Включите в настройках мессенджера двухэтапную проверку. Тогда даже с кодом мошенник не войдёт."
+ },
+ "audio/m4_s11_kk.mp3": {
+  "source": "aldanba/public/audio/kk-9y3ma51eznwx3.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Мессенджер баптауларынан екі сатылы тексеруді қосыңыз. Сонда код ұрланса да, алаяқ аккаунтқа кіре алмайды."
+ },
+ "audio/m4_s12_ru.mp3": {
+  "source": "aldanba/public/audio/ru-13tyheq1der71c.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Это Айгуль, мама троих детей. Однажды ей позвонили «из банка»."
+ },
+ "audio/m4_s12_kk.mp3": {
+  "source": "aldanba/public/audio/kk-y78jiq1aqfwd0.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бұл — Айгүл, үш баланың анасы. Бір күні оған «банктен» қоңырау түсті."
+ },
+ "audio/m4_s13_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1mdxy1vq2g8x.mp3",
+  "lang": "ru",
+  "voice": "s",
+  "text": "Банк выпустил новое приложение. Старое закроют, установите новое прямо сейчас."
+ },
+ "audio/m4_s13_kk.mp3": {
+  "source": "aldanba/public/audio/kk-16rq9xz1at9n9h.mp3",
+  "lang": "kk",
+  "voice": "s",
+  "text": "Банк жаңа қосымша шығарды. Ескісі жабылады, жаңасын дәл қазір орнатыңыз."
+ },
+ "audio/m4_s14_ru.mp3": {
+  "source": "aldanba/public/audio/ru-11012y21csl6c4.mp3",
+  "lang": "ru",
+  "voice": "s",
+  "text": "Я отправил вам ссылку. Нажмите на неё и скачайте программу."
+ },
+ "audio/m4_s14_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1r9hn00aqgloe.mp3",
+  "lang": "kk",
+  "voice": "s",
+  "text": "Сізге сілтеме жібердім. Соны басып, бағдарламаны жүктеп алыңыз."
+ },
+ "audio/m4_s14_explain_ru.mp3": {
+  "source": "aldanba/public/audio/ru-c2a24t1hfs7gj.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Банк не заставляет ставить программы по телефону."
+ },
+ "audio/m4_s14_explain_kk.mp3": {
+  "source": "aldanba/public/audio/kk-6xg1on2zxgm9.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Банк телефонмен бағдарлама орнатқызбайды."
+ },
+ "audio/m4_s15_ru.mp3": {
+  "source": "aldanba/public/audio/ru-sxnwdzeqthch.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Но это было не приложение банка. Это программа, которая даёт чужому человеку управлять телефоном."
+ },
+ "audio/m4_s15_kk.mp3": {
+  "source": "aldanba/public/audio/kk-rwnrfsmttq8e.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бірақ бұл банк қосымшасы емес еді. Бұл — бөтен адамға телефонды басқаруға мүмкіндік беретін бағдарлама."
+ },
+ "audio/m4_s16_ru.mp3": {
+  "source": "aldanba/public/audio/ru-n038mg7th2km.mp3",
+  "lang": "ru",
+  "voice": "s",
+  "text": "Теперь покажите экран в видеозвонке. Остальное я настрою сам."
+ },
+ "audio/m4_s16_kk.mp3": {
+  "source": "aldanba/public/audio/kk-j5378l1doxeyj.mp3",
+  "lang": "kk",
+  "voice": "s",
+  "text": "Енді бейнеқоңырауда экраныңызды көрсетіңізші. Қалғанын өзім реттеп беремін."
+ },
+ "audio/m4_s17_ru.mp3": {
+  "source": "aldanba/public/audio/ru-18030xn1ld4nb5.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "За несколько минут деньги с карты исчезли. Мошенник управлял телефоном, как будто это сама Айгуль."
+ },
+ "audio/m4_s17_kk.mp3": {
+  "source": "aldanba/public/audio/kk-sc0e0g1qcum5i.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Бірнеше минутта картадағы ақша жоғалды. Алаяқ телефонды Айгүлдің өзі сияқты басқарды."
+ },
+ "audio/m4_s18_ru.mp3": {
+  "source": "aldanba/public/audio/ru-axr1waxgrsxc.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Банк никогда не просит по телефону установить программу. Скачивайте приложения сами и только из официального магазина."
+ },
+ "audio/m4_s18_kk.mp3": {
+  "source": "aldanba/public/audio/kk-mww9qj1uvfxy9.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Банк телефонмен бағдарлама орнатуды ешқашан сұрамайды. Қосымшаны өзіңіз, тек ресми дүкеннен жүктеп алыңыз."
+ },
+ "audio/m4_s19_ru.mp3": {
+  "source": "aldanba/public/audio/ru-1crobhthqn1bz.mp3",
+  "lang": "ru",
+  "voice": "n",
+  "text": "Никому не показывайте экран. Уже установили — выключите интернет и позвоните в банк по номеру на карте."
+ },
+ "audio/m4_s19_kk.mp3": {
+  "source": "aldanba/public/audio/kk-1fdkc40zws98m.mp3",
+  "lang": "kk",
+  "voice": "n",
+  "text": "Экранды ешкімге көрсетпеңіз. Орнатып қойсаңыз — интернетті өшіріп, картадағы нөмір бойынша банкке хабарласыңыз."
+ }
+}
