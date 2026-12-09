@@ -14,6 +14,7 @@ from datetime import datetime
 from functools import wraps
 
 import click
+import qrcode
 from flask import (Flask, abort, current_app, flash, g, jsonify, redirect, render_template, request,
                    send_file, session, url_for)
 from flask_limiter import Limiter
@@ -687,7 +688,6 @@ def register_pdf_fonts():
 
 def build_certificate_pdf(cert):
     """Landscape A4 PDF with QR code linking to /verify/<number>. Cached in CERT_DIR."""
-    import qrcode
     from reportlab.lib.colors import HexColor, white
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.lib.utils import ImageReader
@@ -700,55 +700,124 @@ def build_certificate_pdf(cert):
     path = os.path.join(current_app.config["CERT_DIR"], f"{cert.code}.pdf")
     if os.path.exists(path):
         return path
+
     student = cert.student
     lg = student.language if student.language in PDF_TEXT else "ru"
     txt = PDF_TEXT[lg]
     W, H = landscape(A4)
     c = pdfcanvas.Canvas(path, pagesize=(W, H))
-    navy, teal, amber = HexColor("#0B1026"), HexColor("#2EE6D6"), HexColor("#C99A00")
+
+    navy = HexColor("#0B1026")
+    panel = HexColor("#151D47")
+    teal = HexColor("#2EE6D6")
+    amber = HexColor("#FFC23D")
+    muted = HexColor("#A3ACD9")
+    soft_white = HexColor("#EEF2FF")
+
+    # 1. Тёмно-синий фон всего сертификата
     c.setFillColor(navy)
-    c.rect(0, H - 118, W, 118, fill=1, stroke=0)
+    c.rect(0, 0, W, H, fill=1, stroke=0)
+
+    # 2. Внутренняя панель и двойная рамка (бирюзовая + золотая)
+    c.setFillColor(panel)
+    c.roundRect(24, 24, W - 48, H - 48, 16, fill=1, stroke=0)
+    c.setStrokeColor(teal)
+    c.setLineWidth(2.2)
+    c.roundRect(24, 24, W - 48, H - 48, 16, fill=0, stroke=1)
+    c.setStrokeColor(amber)
+    c.setLineWidth(0.8)
+    c.roundRect(32, 32, W - 64, H - 64, 12, fill=0, stroke=1)
+
+    # 3. Значок QMA по центру сертификата (полупрозрачный водяной знак)
+    logo_path = os.path.join(current_app.static_folder, "img", "qma_logo.png")
+    if os.path.exists(logo_path):
+        c.saveState()
+        c.setFillAlpha(0.15)
+        wm_size = 260
+        c.drawImage(
+            logo_path,
+            (W - wm_size) / 2,
+            (H - wm_size) / 2 - 10,
+            width=wm_size,
+            height=wm_size,
+            mask="auto",
+        )
+        c.restoreState()
+
+        # Небольшой значок сверху над заголовком
+        top_size = 54
+        c.drawImage(
+            logo_path,
+            (W - top_size) / 2,
+            H - 96,
+            width=top_size,
+            height=top_size,
+            mask="auto",
+        )
+
+    # 4. Заголовок и данные ученика
     c.setFillColor(teal)
-    c.rect(0, H - 124, W, 6, fill=1, stroke=0)
+    c.setFont("CSA-Bold", 14)
+    c.drawCentredString(W / 2, H - 118, "CYBER SAFE AKTOBE")
+
+    c.setFillColor(amber)
+    c.setFont("CSA-Bold", 28)
+    c.drawCentredString(W / 2, H - 154, txt["title"])
+
+    c.setFillColor(muted)
+    c.setFont("CSA-Sans", 13)
+    c.drawCentredString(W / 2, H - 186, txt["given"])
+
+    c.setFont("CSA-Bold", 28)
     c.setFillColor(white)
-    c.setFont("CSA-Bold", 30)
-    c.drawCentredString(W / 2, H - 60, "CYBER SAFE AKTOBE")
-    c.setFont("CSA-Sans", 14)
-    c.drawCentredString(W / 2, H - 90, txt["title"])
-    c.setFillColor(navy)
-    c.setFont("CSA-Sans", 14)
-    c.drawCentredString(W / 2, H - 170, txt["given"])
-    c.setFont("CSA-Bold", 30)
-    c.setFillColor(HexColor("#1E3A8A"))
-    c.drawCentredString(W / 2, H - 212, student.full_name)
-    c.setFillColor(navy)
+    c.drawCentredString(W / 2, H - 224, student.full_name)
+
+    # Линия под именем
+    c.setStrokeColor(teal)
+    c.setLineWidth(1.5)
+    c.line(W / 2 - 190, H - 234, W / 2 + 190, H - 234)
+
+    c.setFillColor(muted)
     c.setFont("CSA-Sans", 12)
     school = student.school
     school_name = (school.name_kk if lg == "kk" else None) or school.name_ru
-    c.drawCentredString(W / 2, H - 236, f"{school_name} · {student.grade}")
-    c.setFont("CSA-Sans", 14)
-    c.drawCentredString(W / 2, H - 266, txt["done"])
-    y = H - 300
-    c.setFont("CSA-Sans", 12)
+    c.drawCentredString(W / 2, H - 256, f"{school_name} · {student.grade}")
+
+    c.setFillColor(soft_white)
+    c.setFont("CSA-Sans", 13)
+    c.drawCentredString(W / 2, H - 284, txt["done"])
+
+    y = H - 314
+    c.setFont("CSA-Sans", 11.5)
     for module in content().modules:
         progress = get_progress(student, module["id"])
         pct = progress.best_percent if progress else 0
-        c.drawCentredString(W / 2, y, f"{module['title'][lg]} — {pct}%")
+        c.drawCentredString(W / 2, y, f"✓ {module['title'][lg]} — {pct}%")
         y -= 18
+
     c.setFillColor(amber)
-    c.setFont("CSA-Bold", 16)
+    c.setFont("CSA-Bold", 15)
     c.drawCentredString(W / 2, y - 12, f"{txt['score']}: {cert.total_score:g} / {cert.max_score:g}")
-    c.setFillColor(navy)
-    c.setFont("CSA-Sans", 12)
-    c.drawString(60, 88, f"{txt['date']}: {cert.issued_at:%d.%m.%Y}")
-    c.drawString(60, 66, f"{txt['number']}: {cert.code}")
+
+    # 5. Нижняя часть: дата, номер и QR-код на светлой подложке (чтобы камера легко считывала)
+    c.setFillColor(muted)
+    c.setFont("CSA-Sans", 11.5)
+    c.drawString(58, 86, f"{txt['date']}: {cert.issued_at:%d.%m.%Y}")
+    c.drawString(58, 66, f"{txt['number']}: {cert.code}")
+
     qr = qrcode.make(verify_url(cert.code))
     buf = io.BytesIO()
     qr.save(buf, format="PNG")
     buf.seek(0)
-    c.drawImage(ImageReader(buf), W - 190, 40, 110, 110)
-    c.setFont("CSA-Sans", 9)
-    c.drawCentredString(W - 135, 28, txt["scan"])
+
+    c.setFillColor(white)
+    c.roundRect(W - 184, 46, 108, 108, 8, fill=1, stroke=0)
+    c.drawImage(ImageReader(buf), W - 180, 50, 100, 100)
+
+    c.setFillColor(muted)
+    c.setFont("CSA-Sans", 8.5)
+    c.drawCentredString(W - 130, 34, txt["scan"])
+
     c.showPage()
     c.save()
     return path
@@ -938,6 +1007,24 @@ def register_pages(app):
             return redirect(url_for("certificate"))
         path = build_certificate_pdf(cert)
         return send_file(path, mimetype="application/pdf", as_attachment=True, download_name=f"{cert.code}.pdf")
+
+    @app.route("/certificate/qr.png")
+    def certificate_qr():
+        code = request.args.get("code", "")
+        url = verify_url(code)
+        qr = qrcode.QRCode(
+            version=None,
+            error_correction=qrcode.constants.ERROR_CORRECT_M,
+            box_size=8,
+            border=1,
+        )
+        qr.add_data(url)
+        qr.make(fit=True)
+        img = qr.make_image(fill_color="#071226", back_color="#ffffff")
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        buf.seek(0)
+        return send_file(buf, mimetype="image/png")
 
     @app.route("/verify")
     @app.route("/verify/<number>")

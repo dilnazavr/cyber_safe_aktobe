@@ -15,8 +15,8 @@
   --mc: #2ee6d6;
   --radius: 22px;
   --shadow: 0 18px 50px rgba(0, 0, 0, .35);
-  --font: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Unbounded", "Nunito", system-ui, sans-serif;
+  --font: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: dark;
 }
 
@@ -548,20 +548,50 @@ p { margin: 0 0 .8em; }
 .answer-explain { margin-top: 10px; background: var(--bg-2); border-radius: 12px; padding: 10px 12px; }
 
 /* ---------- certificate ---------- */
+/* ---------- certificate ---------- */
 .cert-actions { display: flex; gap: 10px; margin-bottom: 16px; }
-.certificate { background: #fffdf6; color: #1a1f3d; border-radius: 18px; padding: 18px; box-shadow: var(--shadow); max-width: 900px; margin: 0 auto; }
-.cert-border { border: 3px double #c9a227; border-radius: 12px; padding: 36px 28px; text-align: center; background: radial-gradient(circle at 50% 0%, rgba(46, 230, 214, .12), transparent 60%); }
-.cert-logo { width: 70px; }
-.cert-kicker { font-family: var(--font-display); letter-spacing: .3em; color: #3157ff; font-size: .9rem; }
-.certificate h1 { font-size: 2.6rem; color: #a07800; margin: 8px 0 18px; }
-.cert-name { font-family: var(--font-display); font-size: clamp(1.4rem, 4vw, 2.2rem); border-bottom: 2px solid #c9a227; display: inline-block; padding: 0 20px 6px; }
-.cert-school { margin: 8px 0 14px; color: #4a5180; font-weight: 700; }
-.cert-text { font-size: 1.1rem; }
-.cert-modules { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; max-width: 560px; margin: 10px auto 20px; text-align: left; font-weight: 700; }
-.cert-foot { display: flex; justify-content: space-around; gap: 12px; flex-wrap: wrap; }
-.cert-foot small { display: block; color: #4a5180; font-weight: 700; }
-.cert-verify { font-size: .78rem; color: #4a5180; margin-top: 18px; word-break: break-all; }
+.certificate {
+  background: radial-gradient(circle at 50% 45%, #182359 0%, #0b1026 85%);
+  color: #eef2ff;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  max-width: 900px;
+  margin: 0 auto;
+}
+.cert-border {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #2ee6d6;
+  outline: 1px solid rgba(255, 194, 61, .55);
+  outline-offset: -8px;
+  border-radius: 12px;
+  padding: 36px 28px;
+  text-align: center;
+  z-index: 1;
+}
+/* Логотип QMA по центру сертификата (водяной знак) */
+.cert-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/qma_logo.png") center center / 340px 340px no-repeat;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: -1;
+}
+.cert-logo { width: 88px; margin-bottom: 6px; }
+.cert-kicker { font-family: var(--font-display); font-weight: 700; letter-spacing: .25em; color: #2ee6d6; font-size: .88rem; }
+.certificate h1 { font-size: 2.5rem; font-weight: 800; color: #ffc23d; margin: 8px 0 18px; }
+.cert-name { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 4vw, 2.2rem); color: #ffffff; border-bottom: 2px solid #2ee6d6; display: inline-block; padding: 0 20px 6px; }
+.cert-school { margin: 8px 0 14px; color: #a3acd9; font-weight: 600; }
+.cert-text { font-size: 1.08rem; color: #eef2ff; }
+.cert-modules { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; max-width: 580px; margin: 12px auto 22px; text-align: left; font-weight: 600; color: #eef2ff; }
+.cert-foot { display: flex; justify-content: space-around; gap: 12px; flex-wrap: wrap; color: #ffffff; }
+.cert-foot small { display: block; color: #a3acd9; font-weight: 600; }
+.cert-verify { font-size: .78rem; color: #a3acd9; margin-top: 18px; word-break: break-all; }
 .cert-checklist { list-style: none; padding: 0; display: inline-grid; gap: 8px; text-align: left; margin: 10px 0 18px; }
+
 
 /* ---------- admin ---------- */
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0 18px; }

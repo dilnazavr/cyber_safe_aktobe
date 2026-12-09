@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 150" fill="none">
+  <defs>
+    <linearGradient id="goldCard" x1="0" y1="0" x2="210" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5D77F" />
+      <stop offset="100%" stop-color="#C59632" />
+    </linearGradient>
+  </defs>
+  <g transform="rotate(11 105 75)">
+    
+    <rect x="24" y="14" width="158" height="98" rx="10" stroke="url(#goldCard)" stroke-width="1.5" stroke-dasharray="4 3" stroke-opacity="0.65" />
+    
+    <rect x="16" y="26" width="164" height="102" rx="10" fill="#091126" fill-opacity="0.45" stroke="url(#goldCard)" stroke-width="3" />
+    
+    <rect x="32" y="54" width="28" height="22" rx="4" stroke="url(#goldCard)" stroke-width="2.2" />
+    <line x1="46" y1="54" x2="46" y2="76" stroke="url(#goldCard)" stroke-width="1.5" />
+    <line x1="32" y1="65" x2="60" y2="65" stroke="url(#goldCard)" stroke-width="1.5" />
+    
+    <path d="M70 59C73 62 73 68 70 71" stroke="url(#goldCard)" stroke-width="2" stroke-linecap="round" />
+    <path d="M76 55C81 60 81 70 76 75" stroke="url(#goldCard)" stroke-width="2" stroke-linecap="round" />
+    
+    <circle cx="146" cy="64" r="18" stroke="#F5D77F" stroke-width="2.5" />
+    <path d="M139 57L153 71M153 57L139 71" stroke="#F5D77F" stroke-width="2.5" stroke-linecap="round" />
+    
+    <text x="32" y="96" fill="#F5D77F" font-family="monospace" font-size="12" letter-spacing="2">••••  ••••  ••••  2026</text>
+    <text x="32" y="114" fill="#D9AE43" font-family="Arial, sans-serif" font-weight="700" font-size="10" letter-spacing="1.5">ANTI-DROP PROTECTION</text>
+  </g>
+</svg>

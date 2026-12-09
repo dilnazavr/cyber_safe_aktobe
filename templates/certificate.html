@@ -8,23 +8,371 @@
     <button class="btn btn-ghost" type="button" data-print>🖨 {{ t('print') }}</button>
     <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">{{ t('to_dashboard') }}</a>
   </div>
-  <article class="certificate">
-    <div class="cert-border">
-      <img class="cert-logo" src="{{ url_for('static', filename='images/logo.svg') }}" alt="">
-      <div class="cert-kicker">CYBER SAFE AKTOBE</div>
-      <h1>{{ t('certificate') }}</h1>
-      <div class="cert-name">{{ student.full_name }}</div>
-      <div class="cert-school">{{ N(student.school) }} · {{ student.grade }} {{ t('grade')|lower }}</div>
-      <p class="cert-text">{{ t('certificate_text') }}</p>
-      <ul class="cert-modules">
-        {% for st in statuses %}<li>{{ st.module.icon }} {{ L(st.module.title) }} — {{ st.best_percent }}%</li>{% endfor %}
-      </ul>
-      <div class="cert-foot">
-        <div><small>{{ t('total_score') }}</small><b>{{ '%g'|format(cert.total_score) }} / {{ '%g'|format(cert.max_score) }}</b></div>
-        <div><small>{{ t('issued') }}</small><b>{{ cert.issued_at.strftime('%d.%m.%Y') }}</b></div>
-        <div><small>№</small><b>{{ cert.code }}</b></div>
+
+  <style>
+    .cert-showcase {
+      position: relative;
+      width: 100%;
+      max-width: 1040px;
+      margin: 22px auto;
+      background: linear-gradient(145deg, #071226 0%, #0d1f3c 50%, #060f1f 100%);
+      color: #ffffff;
+      padding: 22px;
+      border-radius: 16px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+
+    .cert-bg-watermark {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      width: 440px;
+      height: 440px;
+      transform: translate(-50%, -50%);
+      opacity: 0.045;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cert-octagon-frame {
+      position: relative;
+      border: 1.5px solid rgba(224, 184, 83, 0.75);
+      padding: 26px 44px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 2;
+      background: radial-gradient(ellipse at top, rgba(224, 184, 83, 0.08) 0%, transparent 65%);
+    }
+
+    .cert-bracket {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-color: #f0c96b;
+      border-style: solid;
+      pointer-events: none;
+    }
+    .cb-tl { top: -2px; left: -2px; border-width: 3px 0 0 3px; }
+    .cb-tr { top: -2px; right: -2px; border-width: 3px 3px 0 0; }
+    .cb-bl { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; }
+    .cb-br { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; }
+
+    /* Компактная плашка с логотипами */
+    .cert-top-pill {
+      background: #ffffff;
+      border: 1.5px solid #e0b853;
+      border-radius: 50px;
+      padding: 8px 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      width: fit-content;
+      max-width: 100%;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .cert-agency {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+    }
+    .cert-agency img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+    .cert-agency-name {
+      color: #13213c;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.22;
+      text-transform: uppercase;
+      max-width: 155px;
+    }
+    .cert-pill-sep {
+      width: 1.5px;
+      height: 34px;
+      background: #d8b254;
+      flex-shrink: 0;
+    }
+    .cert-law-order img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Название программы */
+    .cert-program-badge {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 4px 22px;
+      border-bottom: 1px solid rgba(224, 184, 83, 0.45);
+    }
+    .cert-program-badge .brand {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #f8df94 0%, #d4a035 50%, #f8df94 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .cert-program-badge .year {
+      font-size: 26px;
+      font-weight: 400;
+      color: #93b4e6;
+      letter-spacing: 1px;
+    }
+
+    .cert-main-heading {
+      margin: 14px 0 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #f3d27a;
+    }
+
+    .cert-student-fio {
+      margin-top: 18px;
+      font-size: 30px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+      padding: 0 28px 8px;
+      border-bottom: 1.5px solid rgba(240, 201, 107, 0.7);
+    }
+    .cert-student-school {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #b7cae8;
+      font-weight: 500;
+    }
+    .cert-body-text {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: #e6eefb;
+      max-width: 640px;
+    }
+
+    .cert-modules-pills {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 720px;
+    }
+    .cert-modules-pills li {
+      background: rgba(16, 36, 68, 0.85);
+      border: 1px solid rgba(224, 184, 83, 0.4);
+      border-radius: 8px;
+      padding: 5px 13px;
+      font-size: 12px;
+      color: #f5e7be;
+    }
+
+    /* Нижняя полоса */
+    .cert-footer-bar {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(224, 184, 83, 0.25);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .cert-security-icons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cert-security-icons img {
+      height: 44px;
+      width: auto;
+      opacity: 0.92;
+    }
+    .cert-bottom-meta {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .cert-bottom-meta div {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .cert-bottom-meta small {
+      font-size: 10px;
+      color: #8ea6cc;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .cert-bottom-meta b {
+      font-size: 13.5px;
+      color: #f5d77f;
+      margin-top: 2px;
+    }
+
+    /* Блок QR-кода */
+    .cert-qr-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(224, 184, 83, 0.4);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+    .cert-qr-frame {
+      background: #ffffff;
+      padding: 5px;
+      border-radius: 6px;
+      width: 74px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cert-qr-frame img {
+      width: 64px;
+      height: 64px;
+      display: block;
+    }
+    .cert-qr-caption {
+      text-align: left;
+      max-width: 175px;
+    }
+    .cert-qr-caption strong {
+      display: block;
+      font-size: 10.5px;
+      color: #f5d77f;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+    .cert-qr-caption span {
+      display: block;
+      font-size: 9.5px;
+      color: #9cb3d6;
+      line-height: 1.25;
+      word-break: break-all;
+    }
+
+    @media (max-width: 820px) {
+      .cert-octagon-frame { padding: 20px 16px; }
+      .cert-top-pill { border-radius: 16px; flex-direction: column; gap: 8px; }
+      .cert-pill-sep { width: 80%; height: 1px; }
+      .cert-program-badge .brand { font-size: 26px; }
+      .cert-student-fio { font-size: 22px; }
+      .cert-footer-bar { justify-content: center; }
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 0; }
+      body * { visibility: hidden; }
+      .cert-showcase, .cert-showcase * { visibility: visible; }
+      .cert-showcase {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        margin: 0;
+        border-radius: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+
+  {% set verify_url = url_for('verify_certificate', number=cert.code, _external=True) %}
+
+  <article class="cert-showcase">
+    <svg class="cert-bg-watermark" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="100,10 185,55 185,145 100,190 15,145 15,55" stroke="#F5D77F" stroke-width="2"/>
+      <polygon points="100,28 168,64 168,136 100,172 32,136 32,64" stroke="#F5D77F" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="46" stroke="#F5D77F" stroke-width="1.5"/>
+    </svg>
+
+    <div class="cert-octagon-frame">
+      <div class="cert-bracket cb-tl"></div>
+      <div class="cert-bracket cb-tr"></div>
+      <div class="cert-bracket cb-bl"></div>
+      <div class="cert-bracket cb-br"></div>
+
+      <!-- Компактная верхняя капсула с логотипами -->
+      <div class="cert-top-pill">
+        <div class="cert-agency">
+          <img src="{{ url_for('static', filename='images/qma_logo.svg') }}" alt="ҚМА">
+          <div class="cert-agency-name">
+            Қазақстан Республикасының<br>Қаржылық мониторинг агенттігі
+          </div>
+        </div>
+        <div class="cert-pill-sep"></div>
+        <div class="cert-law-order">
+          <img src="{{ url_for('static', filename='images/zan_men_tartip_logo.SVG') }}" alt="Заң мен Тәртіп">
+        </div>
       </div>
-      <p class="cert-verify">{{ t('verify') }}: {{ url_for('verify_certificate', number=cert.code, _external=True) }}</p>
+
+      <!-- Название программы -->
+      <div class="cert-program-badge">
+        <span class="brand">CYBER SAFE AKTOBE</span>
+        <span class="year">2026</span>
+      </div>
+
+      <h1 class="cert-main-heading">ҚАТЫСУШЫ СЕРТИФИКАТЫ · СЕРТИФИКАТ УЧАСТНИКА</h1>
+
+      <div class="cert-student-fio">{{ student.full_name }}</div>
+      <div class="cert-student-school">{{ N(student.school)|replace('""', '"') }} · {{ student.grade }} {{ t('grade')|lower }}</div>
+
+      <p class="cert-body-text">{{ t('certificate_text') }}</p>
+
+      <ul class="cert-modules-pills">
+        {% for st in statuses %}
+          <li>{{ st.module.icon }} {{ L(st.module.title) }} — {{ st.best_percent }}%</li>
+        {% endfor %}
+      </ul>
+
+      <!-- Нижняя панель -->
+      <div class="cert-footer-bar">
+        <div class="cert-security-icons">
+          <img src="{{ url_for('static', filename='images/cert/icon_shield.svg') }}" alt="">
+          <img src="{{ url_for('static', filename='images/cert/icon_pyramid.svg') }}" alt="">
+          <img src="{{ url_for('static', filename='images/cert/icon_dropper_card.svg') }}" alt="">
+        </div>
+
+        <div class="cert-bottom-meta">
+          <div><small>{{ t('total_score') }}</small><b>{{ '%g'|format(cert.total_score) }} / {{ '%g'|format(cert.max_score) }}</b></div>
+          <div><small>АҚТӨБЕ</small><b>2026</b></div>
+          <div><small>{{ t('issued') }}</small><b>{{ cert.issued_at.strftime('%d.%m.%Y') }}</b></div>
+          <div><small>№</small><b>{{ cert.code }}</b></div>
+        </div>
+
+        <div class="cert-qr-box">
+          <div class="cert-qr-frame">
+            <img src="{{ url_for('certificate_qr', code=cert.code) }}" alt="QR">
+          </div>
+          <div class="cert-qr-caption">
+            <strong>{{ t('verify') }}</strong>
+            <span>{{ verify_url }}</span>
+          </div>
+        </div>
+      </div>
     </div>
   </article>
 {% else %}
