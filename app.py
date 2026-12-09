@@ -2,7 +2,7 @@
 
 Learning-first flow: every module = LEARNING (scenes from game_content.json) -> QUIZ (graded on the server).
 All scene content lives in game_content.json; this file only knows the generic scene engine rules.
-Also here: school directory, role-based admin panel with audit log, Excel export, PDF certificates with QR.
+Also here: school/college/university directory, role-based admin panel with audit log, Excel export, PDF certificates with QR.
 """
 import csv
 import io
@@ -36,7 +36,10 @@ INTERACTION_KINDS = {"choice", "tap", "find"}
 QUESTION_TYPES = {"single", "multiple", "chat_analysis", "find_suspicious", "situation"}
 SINGLE_ANSWER_TYPES = {"single", "situation"}
 MASCOT_STATES = {"idle", "greeting", "talking", "thinking", "warning", "success"}
-GRADES = list(range(5, 12))
+SCHOOL_GRADES = list(range(5, 12))
+STUDENT_COURSES = list(range(1, 5))
+GRADES = SCHOOL_GRADES
+CATEGORIES = {"school", "college", "university"}
 NAME_RE = re.compile(r"^[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі'’ -]{2,50}$")
 CERT_RE = re.compile(r"^CSA-\d{4}-[0-9A-F]{8}$")
 
@@ -257,9 +260,30 @@ DISTRICTS = [
 ]
 ROLES = (("superadmin", "Полный доступ"), ("analyst", "Статистика и экспорт"), ("editor", "Школы и контент"))
 
+AKTOBE_COLLEGES = [
+    ("Актюбинский высший политехнический колледж", "Ақтөбе жоғары политехникалық колледжі"),
+    ("Актюбинский гуманитарный колледж", "Ақтөбе гуманитарлық колледжі"),
+    ("Актюбинский высший медицинский колледж им. М. Маметовой", "М. Мәметова атындағы Ақтөбе жоғары медициналық колледжі"),
+    ("Высший колледж им. К. Жубанова", "Қ. Жұбанов атындағы жоғары колледж"),
+    ("Актюбинский колледж транспорта, связи и новых технологий", "Ақтөбе көлік, байланыс және жаңа технологиялар колледжі"),
+    ("Актюбинский колледж сервиса", "Ақтөбе сервис колледжі"),
+    ("Актюбинский строительно-монтажный колледж", "Ақтөбе құрылыс-монтаж колледжі"),
+    ("Актюбинский индустриально-профессиональный колледж", "Ақтөбе индустриалды-кәсіптік колледжі"),
+    ("Актюбинский музыкальный колледж им. А. Жубанова", "А. Жұбанов атындағы Ақтөбе музыкалық колледжі"),
+    ("Колледж экономики, статистики и информатики", "Экономика, статистика және информатика колледжі"),
+]
+
+AKTOBE_UNIVERSITIES = [
+    ("Актюбинский региональный университет им. К. Жубанова", "Қ. Жұбанов атындағы Ақтөбе өңірлік университеті"),
+    ("Западно-Казахстанский медицинский университет им. Марата Оспанова", "Марат Оспанов атындағы Батыс Қазақстан медицина университеті"),
+    ("Актюбинский университет им. С. Баишева", "С. Бәйішев атындағы Ақтөбе университеті"),
+    ("Казахско-Русский Международный университет (КРМУ)", "Қазақ-Орыс Халықаралық университеті (ҚОХУ)"),
+    ("Военный институт Сил воздушной обороны им. Т. Бегельдинова", "Т. Бигелдинов атындағы Әуе қорғанысы күштерінің әскери институты"),
+]
+
 
 def seed_reference():
-    """Roles, districts of Aktobe region and DEMO schools. Safe to run many times."""
+    """Roles, districts of Aktobe region, colleges/universities and DEMO schools. Safe to run many times."""
     for name, desc in ROLES:
         if not Role.query.filter_by(name=name).first():
             db.session.add(Role(name=name, description=desc))
@@ -267,13 +291,23 @@ def seed_reference():
         region = Region(name_ru=REGION[0], name_kk=REGION[1])
         db.session.add(region)
         db.session.flush()
-        for ru, kk in DISTRICTS:  # districts are real geography; schools are DEMO only
+        for ru, kk in DISTRICTS:
             d = District(region_id=region.id, name_ru=ru, name_kk=kk)
             db.session.add(d)
             db.session.flush()
             for n in (1, 2):
-                db.session.add(School(district_id=d.id, name_ru=f"DEMO Школа №{n} ({ru})",
-                                      name_kk=f"DEMO №{n} мектеп ({kk})", is_demo=True))
+                db.session.add(School(
+                    district_id=d.id,
+                    name_ru=f"DEMO Школа №{n} ({ru})",
+                    name_kk=f"DEMO №{n} мектеп ({kk})",
+                    institution_type="school",
+                    is_demo=True,
+                ))
+            if ru == "г. Актобе":
+                for c_ru, c_kk in AKTOBE_COLLEGES:
+                    db.session.add(School(district_id=d.id, name_ru=c_ru, name_kk=c_kk, institution_type="college"))
+                for u_ru, u_kk in AKTOBE_UNIVERSITIES:
+                    db.session.add(School(district_id=d.id, name_ru=u_ru, name_kk=u_kk, institution_type="university"))
     db.session.commit()
 
 
@@ -307,7 +341,7 @@ def bootstrap_database():
 def register_cli(app):
     @app.cli.command("init-db")
     def init_db_command():
-        """Create tables, roles, districts, DEMO schools and the first admin from .env."""
+        """Create tables, roles, districts, institutions and the first admin from .env."""
         bootstrap_database()
         if not Admin.query.first():
             click.echo("Администраторов нет: задайте ADMIN_USERNAME/ADMIN_PASSWORD (от 10 символов) "
@@ -486,7 +520,7 @@ def register_helpers(app):
         resp.headers["X-Frame-Options"] = "DENY"
         resp.headers["Referrer-Policy"] = "same-origin"
         resp.headers["Content-Security-Policy"] = (
-            "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; "
+            "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
             "font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; "
             "frame-ancestors 'none'; form-action 'self'; base-uri 'self'")
@@ -668,158 +702,165 @@ def verify_url(code):
     return f"{base}{url_for('verify_certificate', number=code)}"
 
 
-PDF_TEXT = {
-    "ru": {"title": "СЕРТИФИКАТ", "given": "подтверждает, что", "done": "успешно прошёл(-ла) все модули программы цифровой безопасности",
-           "score": "Общий балл", "date": "Дата", "number": "Номер", "scan": "Проверка подлинности: QR-код"},
-    "kk": {"title": "СЕРТИФИКАТ", "given": "куәландырады, мына қатысушы", "done": "цифрлық қауіпсіздік бағдарламасының барлық модулін сәтті аяқтады",
-           "score": "Жалпы ұпай", "date": "Күні", "number": "Нөмірі", "scan": "Түпнұсқалықты тексеру: QR-код"},
-}
-
-
-def register_pdf_fonts():
-    from reportlab.pdfbase import pdfmetrics
-    from reportlab.pdfbase.ttfonts import TTFont
-    if "CSA-Sans" in pdfmetrics.getRegisteredFontNames():
-        return
-    fonts = os.path.join(current_app.static_folder, "fonts")
-    pdfmetrics.registerFont(TTFont("CSA-Sans", os.path.join(fonts, "DejaVuSans.ttf")))
-    pdfmetrics.registerFont(TTFont("CSA-Bold", os.path.join(fonts, "DejaVuSans-Bold.ttf")))
+def _find_static_file(rel_path):
+    """Locate a static file, trying exact path then case-insensitive match (handles .SVG vs .svg)."""
+    static_folder = current_app.static_folder
+    candidate = os.path.join(static_folder, *rel_path.split("/"))
+    if os.path.isfile(candidate):
+        return candidate
+    parts = rel_path.replace("\\", "/").split("/")
+    dir_path = static_folder
+    for part in parts[:-1]:
+        if not os.path.isdir(dir_path):
+            return None
+        found = None
+        try:
+            for entry in os.listdir(dir_path):
+                if entry.lower() == part.lower():
+                    found = entry
+                    break
+        except OSError:
+            return None
+        if found is None:
+            return None
+        dir_path = os.path.join(dir_path, found)
+    if not os.path.isdir(dir_path):
+        return None
+    target = parts[-1]
+    try:
+        for entry in os.listdir(dir_path):
+            if entry.lower() == target.lower() and os.path.isfile(os.path.join(dir_path, entry)):
+                return os.path.join(dir_path, entry)
+    except OSError:
+        return None
+    return None
 
 
 def build_certificate_pdf(cert):
-    """Landscape A4 PDF with QR code linking to /verify/<number>. Cached in CERT_DIR."""
-    from reportlab.lib.colors import HexColor, white
-    from reportlab.lib.pagesizes import A4, landscape
-    from reportlab.lib.utils import ImageReader
-    from reportlab.pdfgen import canvas as pdfcanvas
+    """Landscape A4 PDF via headless Chromium — pixel-perfect match to the on-screen certificate."""
+    import base64
+    import mimetypes
+    import re
+    from urllib.parse import unquote, urlparse
+    from playwright.sync_api import sync_playwright
 
     if not CERT_RE.match(cert.code):
         abort(404)
-    register_pdf_fonts()
+
     os.makedirs(current_app.config["CERT_DIR"], exist_ok=True)
     path = os.path.join(current_app.config["CERT_DIR"], f"{cert.code}.pdf")
     if os.path.exists(path):
         return path
 
     student = cert.student
-    lg = student.language if student.language in PDF_TEXT else "ru"
-    txt = PDF_TEXT[lg]
-    W, H = landscape(A4)
-    c = pdfcanvas.Canvas(path, pagesize=(W, H))
-
-    navy = HexColor("#0B1026")
-    panel = HexColor("#151D47")
-    teal = HexColor("#2EE6D6")
-    amber = HexColor("#FFC23D")
-    muted = HexColor("#A3ACD9")
-    soft_white = HexColor("#EEF2FF")
-
-    # 1. Тёмно-синий фон всего сертификата
-    c.setFillColor(navy)
-    c.rect(0, 0, W, H, fill=1, stroke=0)
-
-    # 2. Внутренняя панель и двойная рамка (бирюзовая + золотая)
-    c.setFillColor(panel)
-    c.roundRect(24, 24, W - 48, H - 48, 16, fill=1, stroke=0)
-    c.setStrokeColor(teal)
-    c.setLineWidth(2.2)
-    c.roundRect(24, 24, W - 48, H - 48, 16, fill=0, stroke=1)
-    c.setStrokeColor(amber)
-    c.setLineWidth(0.8)
-    c.roundRect(32, 32, W - 64, H - 64, 12, fill=0, stroke=1)
-
-    # 3. Значок QMA по центру сертификата (полупрозрачный водяной знак)
-    logo_path = os.path.join(current_app.static_folder, "img", "qma_logo.png")
-    if os.path.exists(logo_path):
-        c.saveState()
-        c.setFillAlpha(0.15)
-        wm_size = 260
-        c.drawImage(
-            logo_path,
-            (W - wm_size) / 2,
-            (H - wm_size) / 2 - 10,
-            width=wm_size,
-            height=wm_size,
-            mask="auto",
-        )
-        c.restoreState()
-
-        # Небольшой значок сверху над заголовком
-        top_size = 54
-        c.drawImage(
-            logo_path,
-            (W - top_size) / 2,
-            H - 96,
-            width=top_size,
-            height=top_size,
-            mask="auto",
-        )
-
-    # 4. Заголовок и данные ученика
-    c.setFillColor(teal)
-    c.setFont("CSA-Bold", 14)
-    c.drawCentredString(W / 2, H - 118, "CYBER SAFE AKTOBE")
-
-    c.setFillColor(amber)
-    c.setFont("CSA-Bold", 28)
-    c.drawCentredString(W / 2, H - 154, txt["title"])
-
-    c.setFillColor(muted)
-    c.setFont("CSA-Sans", 13)
-    c.drawCentredString(W / 2, H - 186, txt["given"])
-
-    c.setFont("CSA-Bold", 28)
-    c.setFillColor(white)
-    c.drawCentredString(W / 2, H - 224, student.full_name)
-
-    # Линия под именем
-    c.setStrokeColor(teal)
-    c.setLineWidth(1.5)
-    c.line(W / 2 - 190, H - 234, W / 2 + 190, H - 234)
-
-    c.setFillColor(muted)
-    c.setFont("CSA-Sans", 12)
-    school = student.school
-    school_name = (school.name_kk if lg == "kk" else None) or school.name_ru
-    c.drawCentredString(W / 2, H - 256, f"{school_name} · {student.grade}")
-
-    c.setFillColor(soft_white)
-    c.setFont("CSA-Sans", 13)
-    c.drawCentredString(W / 2, H - 284, txt["done"])
-
-    y = H - 314
-    c.setFont("CSA-Sans", 11.5)
+    statuses = []
     for module in content().modules:
         progress = get_progress(student, module["id"])
-        pct = progress.best_percent if progress else 0
-        c.drawCentredString(W / 2, y, f"✓ {module['title'][lg]} — {pct}%")
-        y -= 18
+        statuses.append({
+            "module": module,
+            "best_percent": progress.best_percent if progress else 0,
+            "state": "completed" if (progress and progress.quiz_passed) else "pending",
+        })
 
-    c.setFillColor(amber)
-    c.setFont("CSA-Bold", 15)
-    c.drawCentredString(W / 2, y - 12, f"{txt['score']}: {cert.total_score:g} / {cert.max_score:g}")
+    qr_img = qrcode.make(verify_url(cert.code))
+    qr_buf = io.BytesIO()
+    qr_img.save(qr_buf, format="PNG")
+    qr_data_uri = "data:image/png;base64," + base64.b64encode(qr_buf.getvalue()).decode("ascii")
 
-    # 5. Нижняя часть: дата, номер и QR-код на светлой подложке (чтобы камера легко считывала)
-    c.setFillColor(muted)
-    c.setFont("CSA-Sans", 11.5)
-    c.drawString(58, 86, f"{txt['date']}: {cert.issued_at:%d.%m.%Y}")
-    c.drawString(58, 66, f"{txt['number']}: {cert.code}")
+    html_str = render_template(
+        "certificate.html",
+        cert=cert,
+        student=student,
+        statuses=statuses,
+        is_pdf=True,
+        qr_data_uri=qr_data_uri,
+    )
 
-    qr = qrcode.make(verify_url(cert.code))
-    buf = io.BytesIO()
-    qr.save(buf, format="PNG")
-    buf.seek(0)
+    static_prefix = current_app.static_url_path.rstrip("/") + "/"
 
-    c.setFillColor(white)
-    c.roundRect(W - 184, 46, 108, 108, 8, fill=1, stroke=0)
-    c.drawImage(ImageReader(buf), W - 180, 50, 100, 100)
+    def embed_img(match):
+        attr, quote, raw_url = match.group(1), match.group(2), match.group(3)
+        if raw_url.startswith("data:"):
+            return match.group(0)
+        clean_path = unquote(urlparse(raw_url).path)
+        if not clean_path.startswith(static_prefix):
+            return match.group(0)
+        rel = clean_path[len(static_prefix):]
+        file_path = _find_static_file(rel)
+        if not file_path:
+            current_app.logger.warning("Certificate PDF: image not found for %s", rel)
+            return match.group(0)
+        mime, _ = mimetypes.guess_type(file_path)
+        if file_path.lower().endswith((".svg", ".svgz")):
+            mime = "image/svg+xml"
+        elif not mime:
+            mime = "application/octet-stream"
+        with open(file_path, "rb") as f:
+            b64 = base64.b64encode(f.read()).decode("ascii")
+        return f'{attr}={quote}data:{mime};base64,{b64}{quote}'
 
-    c.setFillColor(muted)
-    c.setFont("CSA-Sans", 8.5)
-    c.drawCentredString(W - 130, 34, txt["scan"])
+    html_str = re.sub(r'(src)\s*=\s*(["\'])([^"\']+)\2', embed_img, html_str, flags=re.I)
 
-    c.showPage()
-    c.save()
+    def inline_css(match):
+        href = match.group(1)
+        clean_path = unquote(urlparse(href).path)
+        if not clean_path.startswith(static_prefix):
+            return match.group(0)
+        rel = clean_path[len(static_prefix):]
+        css_path = _find_static_file(rel)
+        if not css_path:
+            return match.group(0)
+        with open(css_path, "r", encoding="utf-8") as f:
+            css_text = f.read()
+        return f"<style>{css_text}</style>"
+
+    html_str = re.sub(
+        r'<link[^>]+rel=["\']stylesheet["\'][^>]+href=["\']([^"\']+)["\'][^>]*>',
+        inline_css,
+        html_str,
+        flags=re.I,
+    )
+
+    html_str = re.sub(
+        r"<head\b[^>]*>",
+        r'\g<0><base href="http://local.app/">',
+        html_str,
+        count=1,
+        flags=re.I,
+    )
+
+    def handle_route(route):
+        url = route.request.url
+        req_path = unquote(urlparse(url).path)
+        if req_path.startswith(static_prefix):
+            rel = req_path[len(static_prefix):]
+            file_path = _find_static_file(rel)
+            if file_path:
+                route.fulfill(path=file_path)
+                return
+        if url.startswith("http://local.app"):
+            route.abort()
+        else:
+            route.continue_()
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1123, "height": 794})
+        page.emulate_media(media="screen")
+        page.route("**/*", handle_route)
+        page.set_content(html_str, wait_until="networkidle")
+        page.evaluate("document.fonts.ready")
+        page.wait_for_timeout(400)
+        page.pdf(
+            path=path,
+            format="A4",
+            landscape=True,
+            print_background=True,
+            margin={"top": "0mm", "right": "0mm", "bottom": "0mm", "left": "0mm"},
+            prefer_css_page_size=False,
+        )
+        browser.close()
+
     return path
 
 
@@ -828,7 +869,7 @@ def build_certificate_pdf(cert):
 # --------------------------------------------------------------------------------------------
 
 def directory():
-    """Regions, districts and active schools for the registration form."""
+    """Regions, districts and active schools/colleges/universities for the registration form."""
     return {
         "regions": Region.query.order_by(Region.name_ru).all(),
         "districts": District.query.order_by(District.name_ru).all(),
@@ -842,16 +883,25 @@ def validate_registration(form):
     first, last = form.get("first_name", "").strip(), form.get("last_name", "").strip()
     if not (NAME_RE.match(first) and NAME_RE.match(last)):
         errors.append("err_name")
+
+    category = form.get("student_category", "school")
+    if category not in CATEGORIES:
+        category = "school"
+
+    allowed_grades = SCHOOL_GRADES if category == "school" else STUDENT_COURSES
     grade = form.get("grade", "")
-    if not (grade.isdigit() and int(grade) in GRADES):
+    if not (grade.isdigit() and int(grade) in allowed_grades):
         errors.append("err_grade")
+
     sid = form.get("school_id", "")
     school = db.session.get(School, int(sid)) if sid.isdigit() and len(sid) < 10 else None
     if (school is None or not school.is_active
+            or school.institution_type != category
             or str(school.district_id) != form.get("district_id")
             or str(school.district.region_id) != form.get("region_id")):
         errors.append("err_school")
         school = None
+
     if form.get("consent") != "on":
         errors.append("err_consent")
     return errors, school
@@ -875,12 +925,22 @@ def register_pages(app):
         if errors:
             return render_home(request.form, errors, 400)
         f = request.form
+        category = f.get("student_category", "school")
+        if category not in CATEGORIES:
+            category = "school"
         code = random_code()
         while Student.query.filter_by(resume_code=code).first():
             code = random_code()
-        student = Student(first_name=f["first_name"].strip(), last_name=f["last_name"].strip(),
-                          school_id=school.id, grade=int(f["grade"]), language=get_lang(), resume_code=code,
-                          consent_version=app.config["CONSENT_VERSION"])
+        student = Student(
+            first_name=f["first_name"].strip(),
+            last_name=f["last_name"].strip(),
+            school_id=school.id,
+            student_category=category,
+            grade=int(f["grade"]),
+            language=get_lang(),
+            resume_code=code,
+            consent_version=app.config["CONSENT_VERSION"],
+        )
         db.session.add(student)
         db.session.commit()
         lang = get_lang()
@@ -1127,7 +1187,7 @@ def register_api(app):
             return jsonify(ok=False, error="incomplete"), 409
         if progress.learning_completed_at is None:
             progress.learning_completed_at = datetime.utcnow()
-        progress.current_scene_index = 0  # next visit starts the replay from the beginning
+        progress.current_scene_index = 0
         db.session.commit()
         return jsonify(ok=True, quiz_url=url_for("quiz", module_id=module_id))
 
@@ -1348,7 +1408,6 @@ def register_admin(app):
         if request.method == "POST":
             username = request.form.get("username", "").strip()[:60]
             admin = Admin.query.filter_by(username=username).first()
-            # Always run the hash check so timing does not reveal which usernames exist.
             ok = check_password_hash(admin.password_hash if admin else _dummy_hash(), request.form.get("password", ""))
             if admin and ok and admin.is_active:
                 lang = get_lang()
@@ -1385,8 +1444,8 @@ def register_admin(app):
         modules = [{"name": f"{m['module']['number']}. {m['module']['title']['ru']}", "avg": m["avg_best_percent"]}
                    for m in stats["modules"]]
         charts = {
-            "districts": chart("bar", "Школьники по районам", districts, "students"),
-            "grades": chart("doughnut", "По классам", grades, "students"),
+            "districts": chart("bar", "Участники по районам", districts, "students"),
+            "grades": chart("doughnut", "По классам / курсам", grades, "students"),
             "modules": chart("bar", "Средний лучший результат теста, %", modules, "avg"),
         }
         logs = []
@@ -1451,7 +1510,7 @@ def register_admin(app):
         hardest.sort(key=lambda x: (x["pct_correct"], -x["answers"]))
         charts = {
             "districts": chart("bar", "Средний лучший % по районам", districts, "avg"),
-            "grades": chart("bar", "Средний лучший % по классам", grades, "avg"),
+            "grades": chart("bar", "Средний лучший % по классам / курсам", grades, "avg"),
         }
         return render_template("admin/statistics.html", stats=stats, districts=districts, schools=schools[:50],
                                grades=grades, hardest=hardest[:10], charts=charts)
@@ -1467,7 +1526,7 @@ def register_admin(app):
             modules=[dict({k: v for k, v in m.items() if k != "module"}, id=m["module"]["id"]) for m in s["modules"]],
         )
 
-    # --- schools and districts
+    # --- schools, colleges, universities and districts
     @app.route("/admin/schools")
     @admin_required("schools")
     def admin_schools():
@@ -1497,17 +1556,24 @@ def register_admin(app):
     def admin_school_add():
         name = clean_text(request.form.get("name_ru"), 250)
         district = db.session.get(District, request.form.get("district_id", type=int) or 0)
+        inst_type = clean_text(request.form.get("institution_type")).lower()
+        if inst_type not in CATEGORIES:
+            inst_type = "school"
         if not name or not district:
-            flash("Укажите район и название школы.", "error")
+            flash("Укажите район и название учебного заведения.", "error")
         elif School.query.filter_by(district_id=district.id, name_ru=name).first():
-            flash("Такая школа уже есть.", "error")
+            flash("Такое учебное заведение уже есть.", "error")
         else:
-            db.session.add(School(district_id=district.id, name_ru=name,
-                                  name_kk=clean_text(request.form.get("name_kk"), 250) or name,
-                                  is_demo=request.form.get("is_demo") == "on"))
-            audit("school_add", name)
+            db.session.add(School(
+                district_id=district.id,
+                name_ru=name,
+                name_kk=clean_text(request.form.get("name_kk"), 250) or name,
+                institution_type=inst_type,
+                is_demo=request.form.get("is_demo") == "on",
+            ))
+            audit("school_add", f"{inst_type}:{name}")
             db.session.commit()
-            flash("Школа добавлена.", "success")
+            flash("Учебное заведение добавлено.", "success")
         return redirect(url_for("admin_schools"))
 
     @app.post("/admin/schools/<int:school_id>/toggle")
@@ -1539,6 +1605,9 @@ def register_admin(app):
             if not (rn and dn and sn):
                 skipped += 1
                 continue
+            inst_type = clean_text(row.get("type") or row.get("category")).lower()
+            if inst_type not in CATEGORIES:
+                inst_type = "school"
             region = Region.query.filter_by(name_ru=rn).first()
             if region is None:
                 region = Region(name_ru=rn, name_kk=clean_text(row.get("region_kk")) or rn)
@@ -1552,7 +1621,12 @@ def register_admin(app):
             if School.query.filter_by(district_id=district.id, name_ru=sn).first():
                 skipped += 1
                 continue
-            db.session.add(School(district_id=district.id, name_ru=sn, name_kk=clean_text(row.get("school_kk"), 250) or sn))
+            db.session.add(School(
+                district_id=district.id,
+                name_ru=sn,
+                name_kk=clean_text(row.get("school_kk"), 250) or sn,
+                institution_type=inst_type,
+            ))
             db.session.flush()
             added += 1
         audit("school_import", f"added={added} skipped={skipped}")
@@ -1583,29 +1657,30 @@ def register_admin(app):
         from openpyxl import Workbook
         wb = Workbook()
         ws = wb.active
-        modules = content().modules
         if kind == "registrations":
-            ws.title = "Школьники"
-            ws.append(["ID", "Фамилия", "Имя", "Район", "Школа", "Класс", "Язык", "Модулей сдано",
-                       "Средний лучший %", "Сертификат", "Дата регистрации"])
+            ws.title = "Участники"
+            ws.append(["ID", "Фамилия", "Имя", "Категория", "Район", "Учебное заведение", "Класс / Курс", "Язык",
+                       "Модулей сдано", "Средний лучший %", "Сертификат", "Дата регистрации"])
             for r in student_rows():
                 s = r["student"]
                 ws.append([safe_cell(x) for x in (
-                    s.id, s.last_name, s.first_name, r["district"].name_ru, r["school"].name_ru, s.grade, s.language,
-                    r["passed"], round(r["avg_best"]) if r["avg_best"] is not None else "",
+                    s.id, s.last_name, s.first_name, s.category_label_ru, r["district"].name_ru, r["school"].name_ru,
+                    s.grade, s.language, r["passed"], round(r["avg_best"]) if r["avg_best"] is not None else "",
                     s.certificate.code if s.certificate else "", s.created_at.strftime("%Y-%m-%d %H:%M"))])
         elif kind == "attempts":
             ws.title = "Попытки тестов"
-            ws.append(["ID", "Школьник (ID)", "Участник", "Школа", "Класс", "Модуль", "Баллы", "Макс.", "%", "Сдан", "Дата"])
+            ws.append(["ID", "Участник (ID)", "ФИО", "Категория", "Учебное заведение", "Класс / Курс", "Модуль",
+                       "Баллы", "Макс.", "%", "Сдан", "Дата"])
             q = (db.session.query(QuizAttempt, Student, School).join(Student, QuizAttempt.student_id == Student.id)
                  .join(School, Student.school_id == School.id).order_by(QuizAttempt.id))
             for a, s, school in q:
                 ws.append([safe_cell(x) for x in (
-                    a.id, s.id, s.full_name, school.name_ru, s.grade, content().module_by_id[a.module_id]["title"]["ru"],
+                    a.id, s.id, s.full_name, s.category_label_ru, school.name_ru, s.grade,
+                    content().module_by_id[a.module_id]["title"]["ru"],
                     a.score, a.max_score, a.percent, "да" if a.passed else "нет", a.created_at.strftime("%Y-%m-%d %H:%M"))])
         elif kind == "progress":
             ws.title = "Прогресс по модулям"
-            ws.append(["Школьник (ID)", "Участник", "Модуль", "Урок завершён", "Тест сдан", "Лучший %", "Попыток"])
+            ws.append(["Участник (ID)", "ФИО", "Модуль", "Урок завершён", "Тест сдан", "Лучший %", "Попыток"])
             attempts = {f"{sid}:{mid}": n for sid, mid, n in
                         db.session.query(QuizAttempt.student_id, QuizAttempt.module_id, func.count(QuizAttempt.id))
                         .group_by(QuizAttempt.student_id, QuizAttempt.module_id).all()}

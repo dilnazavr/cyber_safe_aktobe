@@ -25,6 +25,61 @@
     {% if errors %}
       <ul class="form-errors" role="alert">{% for e in errors %}<li>{{ t(e) }}</li>{% endfor %}</ul>
     {% endif %}
+
+    {% set cur_cat = form.get('student_category', 'school') %}
+    <div class="cat-switch" role="radiogroup" aria-label="Категория участника">
+      <label class="cat-pill">
+        <input type="radio" name="student_category" value="school" {{ 'checked' if cur_cat == 'school' }}>
+        <span>🎒 {{ 'Мектеп оқушысы' if lang == 'kk' else 'Школьник' }}</span>
+      </label>
+      <label class="cat-pill">
+        <input type="radio" name="student_category" value="college" {{ 'checked' if cur_cat == 'college' }}>
+        <span>🎓 {{ 'Колледж студенті' if lang == 'kk' else 'Колледж' }}</span>
+      </label>
+    </div>
+
+    <style>
+      .cat-switch {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .cat-pill {
+        position: relative;
+        cursor: pointer;
+        margin: 0;
+      }
+      .cat-pill input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .cat-pill span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1.5px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.04);
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+        transition: all 0.15s ease;
+      }
+      .cat-pill input:checked + span {
+        border-color: #2ee6d6;
+        background: rgba(46, 230, 214, 0.15);
+        color: #ffffff;
+        box-shadow: 0 0 0 2px rgba(46, 230, 214, 0.2);
+      }
+      @media (max-width: 480px) {
+        .cat-switch { grid-template-columns: 1fr; }
+      }
+    </style>
+
     <div class="form-row">
       <label>{{ t('first_name') }}<input name="first_name" required maxlength="50" autocomplete="given-name" value="{{ form.get('first_name', '') }}"></label>
       <label>{{ t('last_name') }}<input name="last_name" required maxlength="50" autocomplete="family-name" value="{{ form.get('last_name', '') }}"></label>
@@ -44,19 +99,23 @@
       </label>
     </div>
     <div class="form-row">
-      <label class="grow">{{ t('school') }}
+      <label class="grow"><span id="schoolLabel">{{ t('school') }}</span>
         <select name="school_id" id="school_id" required>
           <option value="">{{ t('choose') }}</option>
-          {% for s in schools %}<option value="{{ s.id }}" data-parent="{{ s.district_id }}" {{ 'selected' if form.get('school_id') == s.id|string }}>{{ N(s) }}</option>{% endfor %}
+          {% for s in schools if (s.institution_type or 'school') in ['school', 'college'] %}
+            <option value="{{ s.id }}"
+                    data-parent="{{ s.district_id }}"
+                    data-type="{{ s.institution_type or 'school' }}"
+                    {{ 'selected' if form.get('school_id') == s.id|string }}>{{ N(s) }}</option>
+          {% endfor %}
         </select>
       </label>
-      <label class="narrow">{{ t('grade') }}
-        <select name="grade" required>
+      <label class="narrow"><span id="gradeLabel">{{ t('grade') }}</span>
+        <select name="grade" id="grade_select" required data-selected="{{ form.get('grade', '') }}">
           {% for g in grades %}<option value="{{ g }}" {{ 'selected' if form.get('grade', '7') == g|string }}>{{ g }}</option>{% endfor %}
         </select>
       </label>
     </div>
-    {% if schools|selectattr('is_demo')|list %}<p class="muted small">ℹ️ {{ t('demo_note') }}</p>{% endif %}
     <label class="check"><input type="checkbox" name="consent" required {{ 'checked' if form.get('consent') == 'on' }}> <span>{{ t('consent') }}</span></label>
     <button class="btn btn-primary btn-lg" type="submit">🚀 {{ t('register') }}</button>
   </form>
@@ -84,4 +143,92 @@
   {% endfor %}
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/registration.js') }}"></script>{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const lang = document.documentElement.lang || "ru";
+  const regionSel = document.getElementById("region_id");
+  const districtSel = document.getElementById("district_id");
+  const schoolSel = document.getElementById("school_id");
+  const gradeSel = document.getElementById("grade_select");
+  const schoolLabel = document.getElementById("schoolLabel");
+  const gradeLabel = document.getElementById("gradeLabel");
+  const catRadios = document.querySelectorAll('input[name="student_category"]');
+
+  const LABELS = {
+    ru: { school: "Школа", college: "Колледж", grade: "Класс", course: "Курс" },
+    kk: { school: "Мектеп", college: "Колледж", grade: "Сынып", course: "Курс" }
+  };
+
+  function getCategory() {
+    const checked = document.querySelector('input[name="student_category"]:checked');
+    return checked ? checked.value : "school";
+  }
+
+  function updateGrades(cat) {
+    const t = LABELS[lang] || LABELS.ru;
+    gradeLabel.textContent = cat === "school" ? t.grade : t.course;
+    schoolLabel.textContent = t[cat] || t.school;
+
+    const list = cat === "school" ? [5, 6, 7, 8, 9, 10, 11] : [1, 2, 3, 4];
+    const prev = gradeSel.value || gradeSel.dataset.selected;
+    gradeSel.innerHTML = "";
+    list.forEach((n) => {
+      const opt = document.createElement("option");
+      opt.value = String(n);
+      opt.textContent = String(n);
+      if (String(n) === String(prev)) opt.selected = true;
+      gradeSel.appendChild(opt);
+    });
+    if (!gradeSel.value && list.length) {
+      gradeSel.value = cat === "school" ? "7" : "1";
+    }
+  }
+
+  function filterDistricts() {
+    const rid = regionSel.value;
+    let validCurrent = false;
+    Array.from(districtSel.options).forEach((opt) => {
+      if (!opt.value) return;
+      const show = !rid || opt.dataset.parent === rid;
+      opt.hidden = !show;
+      opt.disabled = !show;
+      if (show && opt.value === districtSel.value) validCurrent = true;
+    });
+    if (!validCurrent) districtSel.value = "";
+    filterSchools();
+  }
+
+  function filterSchools() {
+    const did = districtSel.value;
+    const cat = getCategory();
+    let validCurrent = false;
+    Array.from(schoolSel.options).forEach((opt) => {
+      if (!opt.value) return;
+      const matchDistrict = !did || opt.dataset.parent === did;
+      const matchType = (opt.dataset.type || "school") === cat;
+      const show = matchDistrict && matchType;
+      opt.hidden = !show;
+      opt.disabled = !show;
+      if (show && opt.value === schoolSel.value) validCurrent = true;
+    });
+    if (!validCurrent) schoolSel.value = "";
+  }
+
+  regionSel.addEventListener("change", filterDistricts);
+  districtSel.addEventListener("change", filterSchools);
+  catRadios.forEach((r) =>
+    r.addEventListener("change", () => {
+      const cat = getCategory();
+      updateGrades(cat);
+      filterSchools();
+    })
+  );
+
+  const initialCat = getCategory();
+  updateGrades(initialCat);
+  filterDistricts();
+})();
+</script>
+{% endblock %}

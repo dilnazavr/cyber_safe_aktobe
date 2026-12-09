@@ -3,11 +3,13 @@
 {% block body_class %}page-certificate{% endblock %}
 {% block content %}
 {% if cert %}
+  {% if not is_pdf %}
   <div class="cert-actions no-print">
     <a class="btn btn-primary" href="{{ url_for('certificate_download') }}">⬇ {{ t('download_pdf') }}</a>
     <button class="btn btn-ghost" type="button" data-print>🖨 {{ t('print') }}</button>
     <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">{{ t('to_dashboard') }}</a>
   </div>
+  {% endif %}
 
   <style>
     .cert-showcase {
@@ -17,10 +19,16 @@
       margin: 22px auto;
       background: linear-gradient(145deg, #071226 0%, #0d1f3c 50%, #060f1f 100%);
       color: #ffffff;
+      font-family: var(--font-sans, "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif);
       padding: 22px;
       border-radius: 16px;
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
       overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .cert-showcase * {
+      font-family: inherit;
     }
 
     .cert-bg-watermark {
@@ -44,6 +52,9 @@
       align-items: center;
       text-align: center;
       z-index: 2;
+      height: 100%;
+      box-sizing: border-box;
+      justify-content: space-between;
       background: radial-gradient(ellipse at top, rgba(224, 184, 83, 0.08) 0%, transparent 65%);
     }
 
@@ -108,7 +119,7 @@
 
     /* Название программы */
     .cert-program-badge {
-      margin-top: 20px;
+      margin-top: 14px;
       display: inline-flex;
       align-items: baseline;
       gap: 10px;
@@ -119,6 +130,7 @@
       font-size: 38px;
       font-weight: 800;
       letter-spacing: 2px;
+      color: #f0c96b;
       background: linear-gradient(90deg, #f8df94 0%, #d4a035 50%, #f8df94 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -131,7 +143,7 @@
     }
 
     .cert-main-heading {
-      margin: 14px 0 0;
+      margin: 12px 0 0;
       font-size: 21px;
       font-weight: 700;
       letter-spacing: 3px;
@@ -140,7 +152,7 @@
     }
 
     .cert-student-fio {
-      margin-top: 18px;
+      margin-top: 14px;
       font-size: 30px;
       font-weight: 700;
       color: #ffffff;
@@ -155,7 +167,7 @@
       font-weight: 500;
     }
     .cert-body-text {
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 15px;
       line-height: 1.45;
       color: #e6eefb;
@@ -165,7 +177,7 @@
     .cert-modules-pills {
       list-style: none;
       padding: 0;
-      margin: 14px 0 0;
+      margin: 12px 0 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -183,15 +195,15 @@
 
     /* Нижняя полоса */
     .cert-footer-bar {
-      margin-top: 20px;
-      padding-top: 16px;
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid rgba(224, 184, 83, 0.25);
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 18px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
     .cert-security-icons {
       display: flex;
@@ -206,8 +218,7 @@
     .cert-bottom-meta {
       display: flex;
       align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
+      gap: 20px;
     }
     .cert-bottom-meta div {
       display: flex;
@@ -279,28 +290,62 @@
       .cert-pill-sep { width: 80%; height: 1px; }
       .cert-program-badge .brand { font-size: 26px; }
       .cert-student-fio { font-size: 22px; }
-      .cert-footer-bar { justify-content: center; }
+      .cert-footer-bar { flex-wrap: wrap; justify-content: center; }
+    }
+
+    /* ПЕЧАТЬ И PDF: A4 АЛЬБОМНЫЙ, БЕЗ МЕНЮ И КНОПОК, СО ВСЕМИ ФОНАМИ И ШРИФТАМИ */
+    @page {
+      size: A4 landscape;
+      margin: 0;
     }
 
     @media print {
-      @page { size: A4 landscape; margin: 0; }
-      body * { visibility: hidden; }
-      .cert-showcase, .cert-showcase * { visibility: visible; }
+      header, nav, footer, .navbar, .topbar, .site-header, .no-print, .cert-actions {
+        display: none !important;
+      }
+      body * {
+        visibility: hidden !important;
+      }
+      .cert-showcase, .cert-showcase * {
+        visibility: visible !important;
+      }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        background: #071226 !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       .cert-showcase {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        max-width: none;
-        margin: 0;
-        border-radius: 0;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 297mm !important;
+        height: 210mm !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 12mm !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        z-index: 99999 !important;
+        font-family: var(--font-sans, "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif) !important;
+      }
+      .cert-program-badge .brand {
+        background: none !important;
+        -webkit-text-fill-color: #f0c96b !important;
+        color: #f0c96b !important;
       }
     }
   </style>
 
   {% set verify_url = url_for('verify_certificate', number=cert.code, _external=True) %}
+  {% set is_student = student.student_category in ['college', 'university'] %}
+  {% set grade_word = 'курс' if is_student else t('grade')|lower %}
 
   <article class="cert-showcase">
     <svg class="cert-bg-watermark" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -331,14 +376,14 @@
 
       <!-- Название программы -->
       <div class="cert-program-badge">
-        <span class="brand">CYBER SAFE AKTOBE</span>
+        <span class="brand">QARJYLYQ QALQAN</span>
         <span class="year">2026</span>
       </div>
 
       <h1 class="cert-main-heading">ҚАТЫСУШЫ СЕРТИФИКАТЫ · СЕРТИФИКАТ УЧАСТНИКА</h1>
 
       <div class="cert-student-fio">{{ student.full_name }}</div>
-      <div class="cert-student-school">{{ N(student.school)|replace('""', '"') }} · {{ student.grade }} {{ t('grade')|lower }}</div>
+      <div class="cert-student-school">{{ N(student.school)|replace('""', '"') }} · {{ student.grade }} {{ grade_word }}</div>
 
       <p class="cert-body-text">{{ t('certificate_text') }}</p>
 
@@ -365,7 +410,7 @@
 
         <div class="cert-qr-box">
           <div class="cert-qr-frame">
-            <img src="{{ url_for('certificate_qr', code=cert.code) }}" alt="QR">
+            <img src="{{ qr_data_uri if qr_data_uri is defined and qr_data_uri else url_for('certificate_qr', code=cert.code) }}" alt="QR">
           </div>
           <div class="cert-qr-caption">
             <strong>{{ t('verify') }}</strong>

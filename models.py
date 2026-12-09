@@ -48,6 +48,7 @@ class School(db.Model):
     district_id = db.Column(db.Integer, db.ForeignKey("districts.id"), nullable=False, index=True)
     name_ru = db.Column(db.String(250), nullable=False)
     name_kk = db.Column(db.String(250))
+    institution_type = db.Column(db.String(20), nullable=False, default="school", index=True)  # school | college | university
     is_demo = db.Column(db.Boolean, nullable=False, default=False)  # DEMO-запись, не официальный список
     is_active = db.Column(db.Boolean, nullable=False, default=True)
 
@@ -55,7 +56,7 @@ class School(db.Model):
 # ------------------------------------------------------------------ students and progress
 
 class Student(db.Model):
-    """One row = one unique schoolchild (registration)."""
+    """One row = one unique participant (schoolchild or college/university student)."""
 
     __tablename__ = "students"
 
@@ -64,7 +65,8 @@ class Student(db.Model):
     first_name = db.Column(db.String(50), nullable=False)
     last_name = db.Column(db.String(50), nullable=False)
     school_id = db.Column(db.Integer, db.ForeignKey("schools.id"), nullable=False, index=True)
-    grade = db.Column(db.Integer, nullable=False)
+    student_category = db.Column(db.String(20), nullable=False, default="school", index=True)  # school | college | university
+    grade = db.Column(db.Integer, nullable=False)  # 5-11 класс или 1-4 курс
     language = db.Column(db.String(2), nullable=False, default="ru")
     current_module = db.Column(db.String(8), nullable=False, default="m1")
     consent_version = db.Column(db.String(20), nullable=False)
@@ -80,6 +82,10 @@ class Student(db.Model):
     @property
     def full_name(self):
         return f"{self.first_name} {self.last_name}"
+
+    @property
+    def category_label_ru(self):
+        return {"school": "Школьник", "college": "Колледж", "university": "Вуз"}.get(self.student_category, "Школьник")
 
 
 class ModuleProgress(db.Model):

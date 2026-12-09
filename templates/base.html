@@ -16,7 +16,7 @@
   <header class="topbar">
     <a class="brand" href="{{ url_for('dashboard') if student else url_for('index') }}">
       <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="36" height="36">
-      <span class="brand-text">CYBER SAFE <b>AKTOBE</b></span>
+      <span class="brand-text">QARJYLYQ <b>QALQAN</b></span>
     </a>
     <nav class="topnav">
       {% block topnav %}{% endblock %}
@@ -46,7 +46,7 @@
 
   {% block footer %}
   <footer class="footer">
-    <span>© CYBER SAFE AKTOBE · <a href="{{ url_for('verify_certificate') }}">{{ t('verify') }}</a></span>
+    <span>© QARJYLYQ QALQAN · <a href="{{ url_for('verify_certificate') }}">{{ t('verify') }}</a></span>
   </footer>
   {% endblock %}
   <script src="{{ url_for('static', filename='js/main.js') }}"></script>
