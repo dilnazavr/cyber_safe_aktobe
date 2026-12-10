@@ -2,16 +2,19 @@
 
 Learning-first flow: every module = LEARNING (scenes from game_content.json) -> QUIZ (graded on the server).
 All scene content lives in game_content.json; this file only knows the generic scene engine rules.
-Also here: school/college/university directory, role-based admin panel with audit log, Excel export, PDF certificates with QR.
+Also here: school/college directory, role-based admin panel with audit log, Excel export, PDF certificates with QR.
 """
+import base64
 import csv
 import io
 import json
+import mimetypes
 import os
 import re
 import secrets
 from datetime import datetime
 from functools import wraps
+from urllib.parse import unquote, urlparse
 
 import click
 import qrcode
@@ -20,15 +23,14 @@ from flask import (Flask, abort, current_app, flash, g, jsonify, redirect, rende
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from flask_wtf.csrf import CSRFProtect
-from sqlalchemy import case, func
+from sqlalchemy import case, func, text
 from sqlalchemy.exc import IntegrityError
+from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from config import DEV_SECRET, Config
 from models import (Admin, AuditLog, Certificate, District, ModuleProgress, QuizAnswer, QuizAttempt, Region,
                     Role, SceneView, School, Student, db, random_code, utcnow)
-
-
 
 
 SCENE_TYPES = {
@@ -42,9 +44,13 @@ MASCOT_STATES = {"idle", "greeting", "talking", "thinking", "warning", "success"
 SCHOOL_GRADES = list(range(5, 12))
 STUDENT_COURSES = list(range(1, 5))
 GRADES = SCHOOL_GRADES
-CATEGORIES = {"school", "college", "university"}
+CATEGORIES = {"school", "college"}
 NAME_RE = re.compile(r"^[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі'’ -]{2,50}$")
 CERT_RE = re.compile(r"^CSA-\d{4}-[0-9A-F]{8}$")
+SENTENCE_RE = re.compile(r"(?<=[.!?…])\s+")
+IMG_SRC_RE = re.compile(r'(src)\s*=\s*(["\'])([^"\']+)\2', re.I)
+CSS_LINK_RE = re.compile(r'<link[^>]+rel=["\']stylesheet["\'][^>]+href=["\']([^"\']+)["\'][^>]*>', re.I)
+HEAD_TAG_RE = re.compile(r"<head\b[^>]*>", re.I)
 
 # Admin roles -> permissions ("*" = everything).
 PERMS = {
@@ -216,11 +222,8 @@ class Content:
         return float(sum(q["points"] for q in module["quiz"]["questions"]))
 
 
-SENTENCE_RE = re.compile(r"(?<=[.!?…])\s+")
-
-
-def split_sentences(text):
-    return [p for p in SENTENCE_RE.split(text.strip()) if p]
+def split_sentences(text_val):
+    return [p for p in SENTENCE_RE.split(text_val.strip()) if p]
 
 
 # --------------------------------------------------------------------------------------------
@@ -230,8 +233,13 @@ def split_sentences(text):
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
+
+    # Trust reverse proxy headers (Nginx X-Forwarded-For / X-Forwarded-Proto / X-Forwarded-Host)
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
+
     if app.config["SECRET_KEY"] == DEV_SECRET and not app.config.get("TESTING"):
         app.logger.warning("SECRET_KEY is not set: using an insecure development key. Set it in .env!")
+
     db.init_app(app)
     csrf.init_app(app)
     limiter.init_app(app)
@@ -276,17 +284,9 @@ AKTOBE_COLLEGES = [
     ("Колледж экономики, статистики и информатики", "Экономика, статистика және информатика колледжі"),
 ]
 
-AKTOBE_UNIVERSITIES = [
-    ("Актюбинский региональный университет им. К. Жубанова", "Қ. Жұбанов атындағы Ақтөбе өңірлік университеті"),
-    ("Западно-Казахстанский медицинский университет им. Марата Оспанова", "Марат Оспанов атындағы Батыс Қазақстан медицина университеті"),
-    ("Актюбинский университет им. С. Баишева", "С. Бәйішев атындағы Ақтөбе университеті"),
-    ("Казахско-Русский Международный университет (КРМУ)", "Қазақ-Орыс Халықаралық университеті (ҚОХУ)"),
-    ("Военный институт Сил воздушной обороны им. Т. Бегельдинова", "Т. Бигелдинов атындағы Әуе қорғанысы күштерінің әскери институты"),
-]
-
 
 def seed_reference():
-    """Roles, districts of Aktobe region, colleges/universities and DEMO schools. Safe to run many times."""
+    """Roles, districts of Aktobe region and base colleges. Safe to run many times."""
     for name, desc in ROLES:
         if not Role.query.filter_by(name=name).first():
             db.session.add(Role(name=name, description=desc))
@@ -298,19 +298,9 @@ def seed_reference():
             d = District(region_id=region.id, name_ru=ru, name_kk=kk)
             db.session.add(d)
             db.session.flush()
-            for n in (1, 2):
-                db.session.add(School(
-                    district_id=d.id,
-                    name_ru=f"DEMO Школа №{n} ({ru})",
-                    name_kk=f"DEMO №{n} мектеп ({kk})",
-                    institution_type="school",
-                    is_demo=True,
-                ))
             if ru == "г. Актобе":
                 for c_ru, c_kk in AKTOBE_COLLEGES:
                     db.session.add(School(district_id=d.id, name_ru=c_ru, name_kk=c_kk, institution_type="college"))
-                for u_ru, u_kk in AKTOBE_UNIVERSITIES:
-                    db.session.add(School(district_id=d.id, name_ru=u_ru, name_kk=u_kk, institution_type="university"))
     db.session.commit()
 
 
@@ -508,13 +498,13 @@ def register_helpers(app):
 
     @app.before_request
     def touch_student():
-        if request.endpoint in ("static", None):
+        if request.endpoint in ("static", "health", None):
             return
         student = current_student()
         if student is not None:
             now = datetime.utcnow()
             if (now - student.last_seen_at).total_seconds() > 300:
-                student.last_seen_at = now
+                db.session.query(Student).filter_by(id=student.id).update({"last_seen_at": now})
                 db.session.commit()
 
     @app.after_request
@@ -701,7 +691,7 @@ def maybe_issue_certificate(student):
 
 
 def verify_url(code):
-    base = current_app.config.get("BASE_URL") or request.host_url.rstrip("/")
+    base = (current_app.config.get("BASE_URL") or request.host_url).rstrip("/")
     return f"{base}{url_for('verify_certificate', number=code)}"
 
 
@@ -741,10 +731,6 @@ def _find_static_file(rel_path):
 
 def build_certificate_pdf(cert):
     """Landscape A4 PDF via headless Chromium — pixel-perfect match to the on-screen certificate."""
-    import base64
-    import mimetypes
-    import re
-    from urllib.parse import unquote, urlparse
     from playwright.sync_api import sync_playwright
 
     if not CERT_RE.match(cert.code):
@@ -802,7 +788,7 @@ def build_certificate_pdf(cert):
             b64 = base64.b64encode(f.read()).decode("ascii")
         return f'{attr}={quote}data:{mime};base64,{b64}{quote}'
 
-    html_str = re.sub(r'(src)\s*=\s*(["\'])([^"\']+)\2', embed_img, html_str, flags=re.I)
+    html_str = IMG_SRC_RE.sub(embed_img, html_str)
 
     def inline_css(match):
         href = match.group(1)
@@ -817,20 +803,8 @@ def build_certificate_pdf(cert):
             css_text = f.read()
         return f"<style>{css_text}</style>"
 
-    html_str = re.sub(
-        r'<link[^>]+rel=["\']stylesheet["\'][^>]+href=["\']([^"\']+)["\'][^>]*>',
-        inline_css,
-        html_str,
-        flags=re.I,
-    )
-
-    html_str = re.sub(
-        r"<head\b[^>]*>",
-        r'\g<0><base href="http://local.app/">',
-        html_str,
-        count=1,
-        flags=re.I,
-    )
+    html_str = CSS_LINK_RE.sub(inline_css, html_str)
+    html_str = HEAD_TAG_RE.sub(r'\g<0><base href="http://local.app/">', html_str, count=1)
 
     def handle_route(route):
         url = route.request.url
@@ -872,7 +846,7 @@ def build_certificate_pdf(cert):
 # --------------------------------------------------------------------------------------------
 
 def directory():
-    """Regions, districts and active schools/colleges/universities for the registration form."""
+    """Regions, districts and active schools/colleges for the registration form."""
     return {
         "regions": Region.query.order_by(Region.name_ru).all(),
         "districts": District.query.order_by(District.name_ru).all(),
@@ -922,7 +896,7 @@ def register_pages(app):
         return render_home()
 
     @app.post("/register")
-    @limiter.limit("10 per minute")
+    @limiter.limit("15 per minute")
     def register():
         errors, school = validate_registration(request.form)
         if errors:
@@ -955,7 +929,7 @@ def register_pages(app):
         return redirect(url_for("dashboard"))
 
     @app.post("/resume")
-    @limiter.limit("10 per minute")
+    @limiter.limit("15 per minute")
     def resume():
         code = re.sub(r"[^A-Z0-9]", "", request.form.get("code", "").upper())
         student = Student.query.filter_by(resume_code=code).first() if code else None
@@ -1100,6 +1074,11 @@ def register_pages(app):
             holder = f"{s.first_name} {s.last_name[:1]}."  # surname shortened for privacy
         return render_template("verify.html", cert=cert, holder=holder, number=number, searched=bool(number))
 
+    @app.route("/health")
+    def health():
+        db.session.execute(text("SELECT 1"))
+        return {"status": "ok"}, 200
+
 
 # --------------------------------------------------------------------------------------------
 # JSON API used by static/js/lesson.js and static/js/quiz.js
@@ -1140,7 +1119,7 @@ def register_api(app):
         module = content().module(module_id)
         if not module_unlocked(student, module):
             return jsonify(error="locked"), 403
-        index, scene = content().scene(module, scene_id)
+        index, _scene = content().scene(module, scene_id)
         view = SceneView.query.filter_by(student_id=student.id, scene_id=scene_id).first()
         if view is None:
             view = SceneView(student_id=student.id, module_id=module_id, scene_id=scene_id)
@@ -1529,12 +1508,12 @@ def register_admin(app):
             modules=[dict({k: v for k, v in m.items() if k != "module"}, id=m["module"]["id"]) for m in s["modules"]],
         )
 
-    # --- schools, colleges, universities and districts
+    # --- schools, colleges and districts
     @app.route("/admin/schools")
     @admin_required("schools")
     def admin_schools():
         schools = (db.session.query(School, District).join(District, School.district_id == District.id)
-                   .order_by(District.name_ru, School.name_ru).limit(500).all())
+                   .order_by(District.name_ru, School.name_ru).limit(1000).all())
         return render_template("admin/schools.html", schools=schools, regions=Region.query.all(),
                                districts=District.query.order_by(District.name_ru).all())
 
@@ -1572,7 +1551,7 @@ def register_admin(app):
                 name_ru=name,
                 name_kk=clean_text(request.form.get("name_kk"), 250) or name,
                 institution_type=inst_type,
-                is_demo=request.form.get("is_demo") == "on",
+                is_demo=False,
             ))
             audit("school_add", f"{inst_type}:{name}")
             db.session.commit()
@@ -1596,12 +1575,12 @@ def register_admin(app):
             flash("Загрузите файл в формате .csv.", "error")
             return redirect(url_for("admin_schools"))
         try:
-            text = f.stream.read().decode("utf-8-sig")
+            text_data = f.stream.read().decode("utf-8-sig")
         except UnicodeDecodeError:
             flash("Файл должен быть в кодировке UTF-8.", "error")
             return redirect(url_for("admin_schools"))
         added = skipped = 0
-        for i, row in enumerate(csv.DictReader(io.StringIO(text))):
+        for i, row in enumerate(csv.DictReader(io.StringIO(text_data))):
             if i >= 5000:
                 break
             rn, dn, sn = clean_text(row.get("region")), clean_text(row.get("district")), clean_text(row.get("school"), 250)
@@ -1652,12 +1631,6 @@ def register_admin(app):
                             "questions": [dict(q=q, **qstats.get(q["id"], {"answers": 0, "pct_correct": None}))
                                           for q in m["quiz"]["questions"]]})
         return render_template("admin/content.html", modules=modules)
-
-
-    @app.route("/health")
-    def health():
-        return {"status": "ok"}, 200
-
 
     # --- Excel export
     @app.route("/admin/export/<kind>.xlsx")
@@ -1725,7 +1698,3 @@ def _dummy_hash():
 if __name__ == "__main__":
     create_app().run(debug=os.environ.get("FLASK_DEBUG") == "1", host="0.0.0.0",
                      port=int(os.environ.get("PORT", 5000)))
-
-
-from werkzeug.middleware.proxy_fix import ProxyFix
-app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
