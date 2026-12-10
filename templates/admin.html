@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>{% block title %}Админ-панель{% endblock %} · CYBER SAFE AKTOBE</title>
+  <title>{% block title %}Админ-панель{% endblock %} · QARJYLYQ QALQAN</title>
   <link rel="icon" href="{{ url_for('static', filename='images/logo.svg') }}" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
@@ -13,13 +13,13 @@
 <div class="admin-shell">
   <nav class="admin-side">
     <a class="brand" href="{{ url_for('admin_dashboard') }}"><img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="32" height="32"><span class="brand-text">CYBER SAFE <b>ADMIN</b></span></a>
-    {% set items = [('dashboard','admin_dashboard','📊 Обзор'),('registrations','admin_registrations','🧒 Школьники'),('attempts','admin_attempts','📝 Попытки тестов'),('statistics','admin_statistics','📈 Статистика'),('schools','admin_schools','🏫 Школы и районы'),('content','admin_content','🎬 Контент')] %}
+    {% set items = [('dashboard','admin_dashboard','📊 Обзор'),('registrations','admin_registrations','🧒 Учащиеся'),('attempts','admin_attempts','📝 Попытки тестов'),('statistics','admin_statistics','📈 Статистика'),('schools','admin_schools','🏫 Школы и районы'),('content','admin_content','🎬 Контент')] %}
     {% for perm, ep, label in items %}{% if can(perm) %}
       <a href="{{ url_for(ep) }}" class="admin-link {{ 'is-active' if request.endpoint == ep }}">{{ label }}</a>
     {% endif %}{% endfor %}
     {% if can('export') %}
       <div class="admin-sep">Экспорт Excel</div>
-      <a class="admin-link" href="{{ url_for('admin_export', kind='registrations') }}">⬇ Школьники</a>
+      <a class="admin-link" href="{{ url_for('admin_export', kind='registrations') }}">⬇ Учащиеся</a>
       <a class="admin-link" href="{{ url_for('admin_export', kind='attempts') }}">⬇ Попытки</a>
       <a class="admin-link" href="{{ url_for('admin_export', kind='progress') }}">⬇ Прогресс</a>
     {% endif %}

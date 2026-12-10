@@ -28,6 +28,9 @@ from config import DEV_SECRET, Config
 from models import (Admin, AuditLog, Certificate, District, ModuleProgress, QuizAnswer, QuizAttempt, Region,
                     Role, SceneView, School, Student, db, random_code, utcnow)
 
+
+
+
 SCENE_TYPES = {
     "character", "phone_call", "sms", "messenger", "website", "bank_screen",
     "suspicious_link", "warning", "explanation", "choice", "conclusion",
@@ -1650,6 +1653,12 @@ def register_admin(app):
                                           for q in m["quiz"]["questions"]]})
         return render_template("admin/content.html", modules=modules)
 
+
+    @app.route("/health")
+    def health():
+        return {"status": "ok"}, 200
+
+
     # --- Excel export
     @app.route("/admin/export/<kind>.xlsx")
     @admin_required("export")
@@ -1716,3 +1725,7 @@ def _dummy_hash():
 if __name__ == "__main__":
     create_app().run(debug=os.environ.get("FLASK_DEBUG") == "1", host="0.0.0.0",
                      port=int(os.environ.get("PORT", 5000)))
+
+
+from werkzeug.middleware.proxy_fix import ProxyFix
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
